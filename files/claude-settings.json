@@ -20,8 +20,7 @@
       "Read(~/AppData/Roaming/GitHub CLI/**)",
       "Read(~/.npmrc)",
       "Read(~/.netrc)",
-      "Edit(**/platform-rules.test.ts)",
-      "Write(**/platform-rules.test.ts)"
+      "Edit(**/platform-rules.test.ts)"
     ],
     "ask": [
       "Bash(now-sdk install:*)",

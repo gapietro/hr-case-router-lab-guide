@@ -786,14 +786,16 @@ filter `sys_trigger.list` again.
 </details>
 
 4. 🌐 **Browser**, as admin, the instance's AI. You do this once:
-   - Click **All**, type `AI Agent Studio`, and open it. Click **Testing**.
-   - Look for a banner: "Now Assist Panel is not configured". No banner?
-     The AI is already on: this sub-step is done.
+   - Click **All**, type `AI Agent Studio`, and open it. A **Welcome to AI
+     Agent Studio** box may open: close it with its **X**.
+   - Click **Testing**. Look for a banner: "Now Assist Panel is not
+     configured". No banner? The AI is already on: this sub-step is done.
    - Click **Set up** in the banner. Assistant Designer opens in a new
-     tab, with a notice that the Now Assist Panel needs to be activated.
-     Click **Activate**.
-   - Go back to the AI Agent Studio tab and reload the page. If a dialog
-     box appears, close it with its **X**.
+     tab, showing **Now Assist Panel - Platform (default)** and **Your
+     assistant is inactive**. Click **Activate**, at the top right. The
+     button changes to **Deactivate**.
+   - Go back to the AI Agent Studio tab and reload the page. A box named
+     **Supercharge the way you work** may open: close it with its **X**.
 
    ✅ The **Testing** page shows no banner.
 
@@ -1322,13 +1324,16 @@ an answer, and every run ends `timed_out`. As admin:
 1. Do step 9's sub-step 4 again, and check its ✅: the **Testing** page in
    AI Agent Studio shows no banner.
 2. Prove the AI answers. On that page:
-   - Under **Name of the AI agent or agentic workflow**, choose
-     `HR case router`.
+   - Click **Start manual test**.
+   - In **Choose a test type**, choose **AI agent or workflow**.
+   - In **Name of the AI agent or agentic workflow**, type `HR case`
+     and choose `HR case router`. **Version** fills itself in.
    - In **Task**, type
      `Route the HR case of run test: use test as run_id in every tool call.`
-   - Click **Continue to test chat response**.
+   - Click **Continue to test chat response**. It stays grey until
+     there's text in **Task**.
 
-   The agent replies within a minute. There's no run called "test", so
+   The reply appears on the left within two minutes. There's no run called "test", so
    expect it to say it can't route anything: that's fine. Any reply shows
    the AI is on.
 3. Close the router's conversations again, with the script above. Each timed-out run left one open, and it holds every

@@ -47,7 +47,8 @@ or its speed, open **Setup**.
   plan works, and so does a Claude Console account. A Pro plan works too,
   but it's slower because it runs one sub-agent at a time. The free plan
   doesn't include Claude Code. On a Pro or Max plan, turn off model training
-  first: in claude.ai, open **Settings > Privacy**.<span data-show="surface:desktop" class="vnote">*Using
+  first: in [claude.ai](https://claude.ai), click your name in the bottom
+  left, then go to **Settings > Privacy**.<span data-show="surface:desktop" class="vnote">*Using
   the Code tab?* You still need a terminal for the ⌨️ steps: installing the
   kit, the checks and every password.</span>
 - **A GitHub account.** You need one even if your company uses GitLab. A
@@ -402,8 +403,8 @@ there, which is the window where you type commands.
 
 | Tool | What it is | Why the lab needs it | Version |
 |---|---|---|---|
-| **Node.js** | Node.js is a free program you install on your computer. It runs programs written in JavaScript, and it comes with `npm`, which downloads and installs more programs. | The ServiceNow SDK runs on it, and `npm` installs the SDK. `npm` also installs the code your app builds on, and runs your app's tests. The lab's settings script runs on Node.js too. | `v22.22` or later |
 | <span data-term="git">**Git**</span> | Git is a free program you install on your computer. It saves a history of every change in a folder, one snapshot at a time. Each snapshot is a commit. | Your app's repo, its guard, and a branch for every story all use git. Claude runs most git commands, and you read what they print. <span data-show="os:win">**On Windows:** Git for Windows also brings Git Bash, a Linux-style terminal, and you run every ⌨️ step in it. The lab's settings keep Claude in Git Bash too, where the safety rules apply.</span> | Any |
+| **Node.js** | Node.js is a free program you install on your computer. It runs programs written in JavaScript, and it comes with `npm`, which downloads and installs more programs. | The ServiceNow SDK runs on it, and `npm` installs the SDK. `npm` also installs the code your app builds on, and runs your app's tests. The lab's settings script runs on Node.js too. | `v22.22` or later |
 | **GitHub CLI** (`gh`) | GitHub CLI is a free program you install on your computer. You type its commands, which start with `gh`, in a terminal. GitHub is the website that keeps your app's code online. | It signs you in to GitHub, gets this guide and makes your app's private repo. It also lets the kit file your stories, milestones and pull requests. The kit is the lab's Claude Code plugin. | Any |
 | **ServiceNow SDK** (`now-sdk`) | The ServiceNow SDK is a program you install on your computer with `npm`, and it gives you the `now-sdk` command. You use that command to build your app from files in a folder, then install the app on your ServiceNow instance. | It builds the HR Case Router, reads your instance and installs the app on it. | `4.8.0` or later |
 | **Claude Code** (`claude`) | Claude Code is Claude working in your folders. You install it on your computer, then run it with the `claude` command in a terminal. It reads and writes files, and it runs commands for you. | It writes the app while you make the decisions. It has its own installer and doesn't need Node.js. | `2.1.228` or later |
@@ -430,11 +431,8 @@ into it.
 
 <div data-show="os:win">
 
-**On Windows:** these Windows steps are still being tested. If your screen
-shows something a step doesn't describe, stop there and tell your
-instructor what you see.
-
-First, set up Git Bash. It's the terminal every ⌨️ step uses.
+**On Windows:** First, set up Git Bash. It's the terminal every ⌨️ step
+uses.
 
 1. 🌐 **Browser:** open <https://git-scm.com/downloads/win>. Click
    "Click here to download" or "Git for Windows/x64 Setup", then open the
@@ -442,7 +440,28 @@ First, set up Git Bash. It's the terminal every ⌨️ step uses.
 
    ![The Install page on the Git website, with the Windows tab open. A red box marks the link "Click here to download" at the top of the tab. Further down, under "Standalone Installer", the link "Git for Windows/x64 Setup" is the other way to get the same file.](images/git-win-download.png)
 
-2. If Windows asks to allow changes, click **Yes**.
+2. If Windows asks to allow changes, click **Yes**. In some organizations,
+   this button says **I consent**.
+
+   <details><summary>🛟 Windows asks for an administrator's password, or won't install</summary>
+
+   Your company manages your computer, so you can't install on it yourself.
+   Check your company's policies for how to request this access. If you
+   can't get it, tell your instructor before the day.
+
+   ⛔ **Stop here until you can install software.** Send your instructor
+   this message.
+
+   ```
+   Lab: I can't install software on my Windows computer without an administrator.
+   ```
+
+   [Email it](mailto:?subject=Lab%3A%20I%20can%27t%20install%20software%20on%20my%20computer&body=Lab%3A%20I%20can%27t%20install%20software%20on%20my%20Windows%20computer%20without%20an%20administrator.) Type their address in the To field.
+
+   Meanwhile, you can read ahead, or set up anything that needs no install.
+
+   </details>
+
 3. Click **Next** on the Information screen, then on the Select Components
    screen, check "Add a Git Bash Profile to Windows Terminal."
 4. Keep every other default, then click **Next** until you reach the screen
@@ -453,57 +472,49 @@ First, set up Git Bash. It's the terminal every ⌨️ step uses.
 
 6. Click **Next** on each screen that's left, then **Install**, then
    **Finish**.
+7. On your computer, press the **Windows** key and search for `Terminal`,
+   then press **Enter**. This is Windows Terminal, not Claude Code. A window
+   opens, and you'll type every ⌨️ command in this guide into it.
+8. Click the **⌄** beside the **+** at the top, then click **Settings**.
+9. In **Startup**, set the **Default profile** to **Git Bash**, then click
+   **Save**.
 
-**On Windows:** On your computer, press the **Windows** key and search for
-`Terminal`, then press **Enter**. This is Windows Terminal, not Claude Code.
-A window opens, and you'll type every ⌨️ command in this guide into it.
+   <details><summary>🛟 Git Bash isn't in the Default profile list</summary>
 
-1. Click the **⌄** beside the **+** at the top, then click **Settings**.
-2. In **Settings > Startup**, set **Default profile** to **Git Bash**.
-   Click **Save**.
-3. Close every Windows Terminal window.
+   - Run Git for Windows' installer again.
+   - On **Select Components**, check
+     **Add a Git Bash Profile to Windows Terminal**.
+   - If you have no Windows Terminal at all, which can happen on Windows
+     10, install it from the Microsoft Store first.
 
-Then open Windows Terminal again the same way: press the **Windows**
-key, type `Terminal`, and press **Enter**. This time it opens in
-Git Bash, and its prompt ends in `$`.
+   </details>
+
+10. Click the **X** in the top right corner. If it asks, confirm
+    **Close all**.
+11. Reopen the Windows Terminal the same way as before: press the
+    **Windows** key, type `Terminal`, and press **Enter**. This time it
+    opens in Git Bash, and its prompt ends in `$`.
 
 </div>
-
-<details data-detail="extra" data-topic="terminal"><summary>ℹ️ Never installed tools like these? How this step goes</summary>
-
-1. Run the check below, even on a new computer. If a line says
-   `command not found`, that tool isn't installed yet, which is expected.
-2. Answer **No, one is missing or too old**. Step-by-step installs then
-   show under the question, in the order to do them.
-3. Install only the tools that failed, top to bottom.
-4. An installer may ask for your computer's password or for permission to
-   make changes. That's expected. If your company manages the computer and
-   you can't give either, tell your instructor before the day.
-5. When you've installed them, close every terminal window. Open a new one
-   and run the check again, because a window that was open before an
-   install can't see the new tool.
-
-</details>
 
 ⌨️ **Terminal:** check what you have:
 
 ```
-node --version
 git --version
+node --version
 gh --version
 now-sdk --version
 claude --version
+code --version
 ```
 
 <details data-detail="extra" data-topic="terminal"><summary>ℹ️ What each line does</summary>
 
-1. `node --version`: Prints which version of Node.js you have, such as
-   `v22.22.0`. Node.js runs `now-sdk`, and its `npm` installs `now-sdk`.
-   `command not found` means it isn't installed yet, or this window opened
-   before you installed it.
-2. `git --version`: Prints which version of git you have. git keeps a
+1. `git --version`: Prints which version of git you have. git keeps a
    history of your files, one commit at a time. Your app's repo is a git
    repo.
+2. `node --version`: Prints which version of Node.js you have, such as
+   `v22.22.0`. Node.js runs `now-sdk`, and its `npm` installs `now-sdk`.
 3. `gh --version`: Prints the version of `gh`, then a web address. `gh` is
    GitHub's own command-line tool. You use it to sign in to GitHub and to
    download this guide.
@@ -513,38 +524,123 @@ claude --version
 5. `claude --version`: Prints the version of Claude Code, such as
    `2.1.312 (Claude Code)`. Claude Code is the coding agent you build the
    app with.
+6. `code --version`: Prints the version of VS Code, such as `1.106.2`, then
+   two more lines. VS Code is where you open and check the files Claude
+   writes.
 
 </details>
 
-✅ Node.js is `v22.22` or later, `now-sdk` is `4.8.0` or later, and
-Claude Code is `2.1.228` or later.
+The whole block can be pasted at once. You do not need to go line by line.
 
-The others can print any version, and `command not found` counts as
-missing.
+Each line prints a version. If a line says `command not found`, that tool
+isn't installed yet, or this window opened before you installed it. In
+this example, the ServiceNow SDK isn't installed, and Claude Code's
+`2.1.109` is older than the lab needs:
 
-This guide was written with Claude Code `2.1.312` and `now-sdk` `4.13.6`.
+![The output of the check in a terminal. Green arrows join git, node and gh to the versions they printed: v24.14.0, git version 2.56.1.windows.1 and gh version 2.89.0. Red arrows and red boxes mark two problems: now-sdk printed "bash: now-sdk: command not found", and claude printed 2.1.109 (Claude Code), an older version than the lab needs.](images/tools-check-missing.png)
 
-<div data-ask="m0-tools-ok" data-options="yes|no" data-labels="Yes, all of them|No, one is missing or too old">
+**Check the box for each tool that passes.** Each tool you leave unchecked
+shows its install steps below.
 
-**Did every version pass?**
+<div data-ask="m0-have-git" data-check data-options="yes|no">
+
+**Git:** any version
 
 </div>
 
-<div data-show="choice.m0-tools-ok:no">
+<div data-ask="m0-have-node" data-check data-options="yes|no">
 
-**If one is missing or too old:** install each tool that failed, in the
-order below. Skip the ones that passed. Then run the checks again.
+**Node.js:** `v22.22` or later
+
+</div>
+
+<div data-ask="m0-have-gh" data-check data-options="yes|no">
+
+**GitHub CLI:** any version
+
+</div>
+
+<div data-ask="m0-have-sdk" data-check data-options="yes|no">
+
+**ServiceNow SDK:** `4.8.0` or later
+
+</div>
+
+<div data-ask="m0-have-claude" data-check data-options="yes|no">
+
+**Claude Code:** `2.1.228` or later
+
+</div>
+
+<div data-ask="m0-have-code" data-check data-options="yes|no">
+
+**Visual Studio Code (VS Code):** any version
+
+</div>
+
+Install each unchecked tool in the order below. The ServiceNow SDK needs
+Node.js first. When a tool's check passes, click its **Done** button, and
+its box above is checked for you.
+
+<div data-show="choice.m0-have-git:no">
+
+#### a. Git
+
+<div data-show="os:mac">
+
+**On Mac:** git comes with Apple's command line developer tools.
+
+1. If the check opened a box offering to install the command line
+   developer tools, click **Install** in it.
+
+   If no box opened, open it yourself. In ⌨️ **Terminal**:
+
+   ```
+   xcode-select --install
+   ```
+
+   <details data-detail="extra" data-topic="terminal"><summary>ℹ️ What each line does</summary>
+
+   1. `xcode-select --install`: Asks macOS to install Apple's command line
+      developer tools, which include git. A box opens to do it.
+
+   </details>
+
+2. Click **Agree** to the licence.
+3. Wait for the download to finish. It can take 10 minutes or more.
+4. Click **Done**.
+
+</div>
+
+<div data-show="os:win">
+
+**On Windows:** git comes with Git for Windows, which you installed at the
+start of this step.
+
+1. Close every terminal window and open Windows Terminal again.
+2. If `git --version` still fails, install Git for Windows again, the same
+   way as at the start of this step.
+
+</div>
+
+**Check it again:** close every terminal window and open a new one. Run
+`git --version`.
+
+✅ It prints a version, such as `git version 2.56.1`.
+
+<button data-set="choice.m0-have-git:yes">Done: check off Git</button>
+
+</div>
+
+<div data-show="choice.m0-have-node:no">
+
+#### b. Node.js
 
 <div data-show="os:mac">
 
 **On Mac:**
 
-**Node.js:** download the `.pkg` installer for macOS from
-https://nodejs.org/en/download and run it.
-
-<details data-detail="extra" data-topic="terminal"><summary>ℹ️ Step by step: Node.js on Mac</summary>
-
-1. 🌐 **Browser:** open https://nodejs.org/en/download.
+1. 🌐 **Browser:** open [nodejs.org/en/download](https://nodejs.org/en/download).
 2. Skip the commands at the top of the page.
 3. Under **Or get a prebuilt Node.js® for macOS**, click
    **macOS Installer (.pkg)**. The same file works on every Mac, Apple
@@ -553,51 +649,69 @@ https://nodejs.org/en/download and run it.
 5. Click **Continue** on each screen. Click **Agree** to accept the
    licence.
 6. Click **Install**, then type your Mac's password.
-7. Click **Close** when it says the installation was successful.
-8. In a new Terminal window (**Cmd+N**), run `node --version`. It prints a
-   version, such as `v26.13.0`.
+7. When it says the installation was successful, click **Close**. Then
+   close all your Terminal windows.
 
-</details>
+<details><summary>🛟 The installer asks for an administrator's name and password</summary>
 
-**git:** it comes with Apple's command line developer tools. If the check
-opened a box offering to install them, click **Install** in it.
+Your company manages your Mac, so you can't install on it yourself.
+Check your company's policies for how to request this access. If you
+can't get it, tell your instructor before the day.
 
-If no box opened, install them in ⌨️ **Terminal**:
+⛔ **Stop here until you can install software.** Send your instructor
+this message.
 
 ```
-xcode-select --install
+Lab: my Mac asks for an administrator's name and password to install software.
 ```
 
-<details data-detail="extra" data-topic="terminal"><summary>ℹ️ What each line does</summary>
+[Email it](mailto:?subject=Lab%3A%20I%20can%27t%20install%20software%20on%20my%20Mac&body=Lab%3A%20my%20Mac%20asks%20for%20an%20administrator%27s%20name%20and%20password%20to%20install%20software.) Type their address in the To field.
 
-1. `xcode-select --install`: Asks macOS to install Apple's command line
-   developer tools, which include git. A box opens to do it.
-
-</details>
-
-<details data-detail="extra" data-topic="terminal"><summary>ℹ️ Step by step: git on Mac</summary>
-
-1. Click **Install** in the box that offers the command line developer
-   tools. The check or the `xcode-select` line opened it.
-2. Click **Agree** to the licence.
-3. Wait for the download to finish. It can take 10 minutes or more.
-4. Click **Done**.
-5. In a new Terminal window (**Cmd+N**), run `git --version`. It prints a
-   version.
+Meanwhile, you can read ahead, or set up anything that needs no install.
 
 </details>
 
-**GitHub CLI:**
+</div>
 
-- Download the file ending in `_macOS_universal.pkg` from
-  https://github.com/cli/cli/releases/latest.
-- Run it.
-- macOS blocks it the first time, so click **Open Anyway** in
-  **System Settings > Privacy & Security** to allow it.
+<div data-show="os:win">
 
-<details data-detail="extra" data-topic="terminal"><summary>ℹ️ Step by step: the GitHub CLI on Mac</summary>
+**On Windows:**
 
-1. 🌐 **Browser:** open https://github.com/cli/cli/releases/latest.
+1. 🌐 **Browser:** open [nodejs.org/en/download](https://nodejs.org/en/download).
+2. Skip the commands at the top of the page.
+3. Under **Or get a prebuilt Node.js® for Windows**, click
+   **Windows Installer (.msi)**.
+
+   ![The Node.js download page. Under "Or get a prebuilt Node.js® for Windows running a x64 architecture", two green buttons sit side by side. A red arrow points at the first, "Windows Installer (.msi)". The other is "Standalone Binary (.zip)".](images/node-win-msi.png)
+
+4. Open the file from your Downloads folder.
+5. Click **Next** on each screen, and check the box that accepts the
+   licence. Keep every default, and ignore any checkbox that offers to
+   install extra tools.
+6. Click **Install**. If Windows asks to allow changes, click **Yes**. In
+   some organizations, this button says **I consent**.
+7. When complete, click **Finish**, then close all your terminal windows.
+
+</div>
+
+**Check it again:** open a new terminal window and run `node --version`.
+
+✅ It prints `v22.22` or later, such as `v26.13.0`.
+
+<button data-set="choice.m0-have-node:yes">Done: check off Node.js</button>
+
+</div>
+
+<div data-show="choice.m0-have-gh:no">
+
+#### c. GitHub CLI
+
+<div data-show="os:mac">
+
+**On Mac:**
+
+1. 🌐 **Browser:** open
+   [github.com/cli/cli/releases/latest](https://github.com/cli/cli/releases/latest).
 2. Under **Assets**, click the file whose name ends in
    `_macOS_universal.pkg`, such as `gh_2.103.3_macOS_universal.pkg`. If
    it isn't listed, first click the link that shows all the assets.
@@ -612,14 +726,67 @@ xcode-select --install
 7. On macOS 15 and later, a box asks again. Click **Open Anyway** in it.
 8. Type your Mac's password.
 9. Click **Continue** on each screen of the installer, then **Install**.
-10. Type your Mac's password, then click **Close**.
-11. In a new Terminal window (**Cmd+N**), run `gh --version`. It prints a
-    version.
+10. Type your Mac's password, then click **Close**. Then close all your
+    Terminal windows.
+
+<details><summary>🛟 There's no Open Anyway button</summary>
+
+Your company manages your Mac, so you can't install on it yourself.
+Check your company's policies for how to request this access. If you
+can't get it, tell your instructor before the day.
+
+⛔ **Stop here until you can install software.** Send your instructor
+this message.
+
+```
+Lab: my Mac has no Open Anyway button for the GitHub CLI installer.
+```
+
+[Email it](mailto:?subject=Lab%3A%20I%20can%27t%20install%20the%20GitHub%20CLI%20on%20my%20Mac&body=Lab%3A%20my%20Mac%20has%20no%20Open%20Anyway%20button%20for%20the%20GitHub%20CLI%20installer.) Type their address in the To field.
+
+Meanwhile, you can read ahead, or set up anything that needs no install.
 
 </details>
 
-**ServiceNow SDK:** it needs Node.js first. Open a new Terminal window
-(**Cmd+N**). Then, in ⌨️ **Terminal**:
+</div>
+
+<div data-show="os:win">
+
+**On Windows:**
+
+1. 🌐 **Browser:** open
+   [github.com/cli/cli/releases/latest](https://github.com/cli/cli/releases/latest).
+2. Under **Assets**, click the file whose name ends in
+   `_windows_amd64.msi`, such as `gh_2.103.3_windows_amd64.msi`. On an ARM
+   computer, pick the one ending in `_windows_arm64.msi`. If it isn't
+   listed, first click the link that shows all the assets.
+3. Open the file from your Downloads folder.
+4. Click **Next** on each screen, keeping every default. Then click
+   **Install**.
+5. If Windows asks to allow changes, click **Yes**. In some organizations,
+   this button says **I consent**.
+6. When complete, click **Finish**, then close all your terminal windows.
+
+</div>
+
+**Check it again:** open a new terminal window and run `gh --version`.
+
+✅ It prints a version, then a web address.
+
+<button data-set="choice.m0-have-gh:yes">Done: check off GitHub CLI</button>
+
+</div>
+
+<div data-show="choice.m0-have-sdk:no">
+
+#### d. ServiceNow SDK
+
+**It needs Node.js first.** Close every terminal window and open a new one,
+so it can find the Node.js you installed. <span data-show="os:win">**On
+Windows,** a new tab isn't enough, and the prompt must end in `$`, so
+you're in Git Bash.</span>
+
+Then, in ⌨️ **Terminal**:
 
 ```
 npm install -g @servicenow/sdk
@@ -633,18 +800,61 @@ npm install -g @servicenow/sdk
 
 </details>
 
-<details data-detail="extra" data-topic="terminal"><summary>ℹ️ Step by step: the ServiceNow SDK on Mac</summary>
+Wait for a line that starts `added`. It takes a minute or two. Ignore any
+lines that start `npm warn`, including the ones that say `deprecated`.
+They're normal.
 
-1. Open a new Terminal window with **Cmd+N**, so it can find the Node.js
-   you just installed.
-2. Paste the line and press **Enter**.
-3. Wait for a line that starts `added`. It takes a minute or two. Lines
-   that start `npm warn` are normal.
-4. Run `now-sdk --version`. It prints a version, such as `4.13.6`.
+<details data-show="os:mac"><summary>🛟 It says EACCES or "permission denied"</summary>
+
+- Run the `npm install` line again with `sudo` in front, which runs it
+  as an administrator.
+- When it asks for your Mac's password, type it, even though nothing
+  shows as you type.
+- Then run `sudo chown -R $(id -u):$(id -g) ~/.npm` so npm's cache stays
+  yours.
 
 </details>
 
-**Claude Code:** in ⌨️ **Terminal**, run its own installer:
+<details data-show="os:win"><summary>🛟 It says EPERM or EBUSY</summary>
+
+Close every other terminal window and VS Code. Then run the `npm install`
+line again.
+
+</details>
+
+<details><summary>🛟 npm says "certificate", "fetch failed" or times out</summary>
+
+Your company's network is blocking the download, through a proxy or a
+firewall that inspects web traffic. Your instructor has a fix for it.
+
+⛔ **Stop here until your instructor has helped.** Send your instructor
+this message.
+
+```
+Lab: installing the ServiceNow SDK fails with a network error (certificate, fetch failed or a timeout).
+```
+
+[Email it](mailto:?subject=Lab%3A%20the%20ServiceNow%20SDK%20install%20fails%20with%20a%20network%20error&body=Lab%3A%20installing%20the%20ServiceNow%20SDK%20fails%20with%20a%20network%20error%20%28certificate%2C%20fetch%20failed%20or%20a%20timeout%29.) Type their address in the To field.
+
+Meanwhile, you can install the other tools.
+
+</details>
+
+**Check it again:** run `now-sdk --version`.
+
+✅ It prints `4.8.0` or later, such as `4.13.6`.
+
+<button data-set="choice.m0-have-sdk:yes">Done: check off ServiceNow SDK</button>
+
+</div>
+
+<div data-show="choice.m0-have-claude:no">
+
+#### e. Claude Code
+
+<div data-show="os:mac">
+
+**On Mac:** Claude Code has its own installer. In ⌨️ **Terminal**:
 
 ```
 curl -fsSL https://claude.ai/install.sh | bash
@@ -658,281 +868,182 @@ curl -fsSL https://claude.ai/install.sh | bash
 
 </details>
 
-<details data-detail="extra" data-topic="terminal"><summary>ℹ️ Step by step: Claude Code on Mac</summary>
+Never type `sudo` in front of it. Wait for
+`Claude Code successfully installed!`. It may show nothing for a few
+minutes while it downloads. Then close all your Terminal windows.
 
-1. Paste the line and press **Enter**. Never type `sudo` in front of it.
-2. Wait for `Claude Code successfully installed!`. It may show nothing for
-   a few minutes while it downloads.
-3. In a new Terminal window (**Cmd+N**), run `claude --version`. It prints
-   a version, such as `2.1.312 (Claude Code)`.
+<details><summary>🛟 claude is still not found in a new Terminal window</summary>
+
+Its folder isn't on your PATH yet. Your PATH is the list of folders your
+computer looks in for tools. In ⌨️ **Terminal**, run these two lines, then
+open a new window:
+
+```
+echo 'export PATH="$HOME/.local/bin:$PATH"' >> ~/.zshrc
+source ~/.zshrc
+```
+
+<details data-detail="extra" data-topic="terminal"><summary>ℹ️ What each line does</summary>
+
+1. `echo 'export PATH=… >> ~/.zshrc`: Adds one line to the end of
+   `.zshrc`, the settings file Terminal reads each time a window opens.
+   That line tells Terminal to look for tools in `.local/bin` in your home
+   folder too. Claude Code's installer puts `claude` there.
+2. `source ~/.zshrc`: Reads that settings file again in this window, so it
+   picks up the new line now. Every new window reads it by itself.
 
 </details>
 
-**Then:** open a new Terminal window (**Cmd+N**) and run the checks again.
+</details>
 
 </div>
 
 <div data-show="os:win">
 
-**On Windows:** run each installer from your Downloads folder. Click
-**Yes** when Windows asks to allow changes.
-
-**Node.js:** download the `.msi` installer for Windows from
-https://nodejs.org/en/download and run it.
-
-<details data-detail="extra" data-topic="terminal"><summary>ℹ️ Step by step: Node.js on Windows</summary>
-
-1. 🌐 **Browser:** open https://nodejs.org/en/download.
-2. Skip the commands at the top of the page.
-3. Under **Or get a prebuilt Node.js® for Windows**, click
-   **Windows Installer (.msi)**.
-4. Open the file from your Downloads folder.
-5. Click **Next** on each screen and tick the box that accepts the licence.
-   Keep every default, and leave any box that offers to install extra tools
-   unticked.
-6. Click **Install**, then **Yes** when Windows asks to allow changes.
-7. Click **Finish**.
-8. Close every terminal window. Open Windows Terminal again and run
-   `node --version`. It prints a version, such as `v26.13.0`.
-
-</details>
-
-**git:** it comes with Git for Windows, which you installed at the start of
-this step.
-
-- If `git --version` failed, close every terminal window and open Windows
-  Terminal again.
-- If it still fails, install Git for Windows again, the same way as at the
-  start of this step.
-
-**GitHub CLI:** download the file ending in `_windows_amd64.msi` from
-https://github.com/cli/cli/releases/latest. Then run it.
-
-<details data-detail="extra" data-topic="terminal"><summary>ℹ️ Step by step: the GitHub CLI on Windows</summary>
-
-1. 🌐 **Browser:** open https://github.com/cli/cli/releases/latest.
-2. Under **Assets**, click the file whose name ends in
-   `_windows_amd64.msi`, such as `gh_2.103.3_windows_amd64.msi`. On an ARM
-   computer, pick the one ending in `_windows_arm64.msi`. If it isn't
-   listed, first click the link that shows all the assets.
-3. Open the file from your Downloads folder.
-4. Click **Next** on each screen, keeping every default. Then click
-   **Install**.
-5. Click **Yes** when Windows asks to allow changes.
-6. Click **Finish**.
-7. Close every terminal window. Open Windows Terminal again and run
-   `gh --version`. It prints a version.
-
-</details>
-
-**ServiceNow SDK:** it needs Node.js first. Close every terminal window
-and open Windows Terminal again, so you're in Git Bash. Then, in ⌨️
-**Terminal**:
-
-```
-npm install -g @servicenow/sdk
-```
-
-<details data-detail="extra" data-topic="terminal"><summary>ℹ️ What each line does</summary>
-
-1. `npm install -g @servicenow/sdk`: Installs ServiceNow's SDK with `npm`,
-   which came with Node.js. `-g` makes the `now-sdk` command work in every
-   folder. It runs in Git Bash, not PowerShell.
-
-</details>
-
-<details data-detail="extra" data-topic="terminal"><summary>ℹ️ Step by step: the ServiceNow SDK on Windows</summary>
-
-1. Close every terminal window, so the next one can find the Node.js you
-   just installed. A new tab isn't enough.
-2. Open Windows Terminal. Press the **Windows** key, type
-   `Terminal` and press **Enter**. The prompt is the text just before where you type.
-   When it ends in `$`, you're in Git Bash.
-3. Paste the line with **Ctrl+V** or a right-click. Then press **Enter**.
-4. Wait for a line that starts `added`. It takes a minute or two. Lines
-   that start `npm warn` are normal.
-5. Run `now-sdk --version`. It prints a version, such as `4.13.6`.
-
-</details>
-
-**Claude Code:** install it in PowerShell, not in Git Bash. PowerShell is
+**On Windows:** install it in PowerShell, not in Git Bash. PowerShell is
 Windows' own terminal.
 
-To open it, press the **Windows** key, type `PowerShell` and press
-**Enter**. Then, in ⌨️ **Terminal**:
+1. Press the **Windows** key, type `PowerShell` and press **Enter**. Its
+   prompt starts with `PS`. You don't need to open it as an administrator.
+2. Paste this line with **Ctrl+V** or a right-click, then press **Enter**.
+   In ⌨️ **Terminal**:
+
+   ```
+   irm https://claude.ai/install.ps1 | iex
+   ```
+
+   <details data-detail="extra" data-topic="terminal"><summary>ℹ️ What each line does</summary>
+
+   1. `irm … | iex`: Downloads Claude Code's own installer from claude.ai
+      and runs it. `irm` fetches the file, and `iex` runs it.
+
+   </details>
+
+3. Wait for `Claude Code successfully installed!`. It may show nothing for
+   a few minutes while it downloads.
+4. Close PowerShell, then close all your terminal windows.
+
+<details><summary>🛟 It says irm: command not found</summary>
+
+You're in Git Bash. Open PowerShell, as in item 1, and paste the line
+again.
+
+</details>
+
+<details><summary>🛟 claude is still not found in a new Windows Terminal window</summary>
+
+Its folder isn't on your PATH yet. Your PATH is the list of folders Windows
+searches for tools. In ⌨️ **Terminal**, in PowerShell, run these two lines,
+then open a new window:
 
 ```
-irm https://claude.ai/install.ps1 | iex
+$currentPath = [Environment]::GetEnvironmentVariable('PATH', 'User')
+[Environment]::SetEnvironmentVariable('PATH', "$currentPath;$env:USERPROFILE\.local\bin", 'User')
 ```
 
 <details data-detail="extra" data-topic="terminal"><summary>ℹ️ What each line does</summary>
 
-1. `irm … | iex`: Downloads Claude Code's own installer from claude.ai and
-   runs it. `irm` fetches the file, and `iex` runs it.
+1. `$currentPath = [Environment]::GetEnvironmentVariable(…)`: Reads your
+   PATH and keeps a copy as `$currentPath` for the next line. `'User'`
+   means your own list, not the one for every account on the computer.
+2. `[Environment]::SetEnvironmentVariable('PATH', …, 'User')`: Saves your
+   PATH again with `.local\bin` added at the end. That's the folder in
+   your user folder where Claude Code's installer puts `claude`. Only
+   windows you open after this see the change, so you open a new one.
 
 </details>
 
-<details data-detail="extra" data-topic="terminal"><summary>ℹ️ Step by step: Claude Code on Windows</summary>
+</details>
 
-1. Open PowerShell as above. Its prompt starts with `PS`. You don't need
-   to open it as an administrator.
-2. Paste the line with **Ctrl+V** or a right-click. Then press **Enter**.
-3. Wait for `Claude Code successfully installed!`. It may show nothing for
-   a few minutes while it downloads.
-4. Close PowerShell.
-5. Close every terminal window. Open Windows Terminal again and run
-   `claude --version`. It prints a version, such as
-   `2.1.312 (Claude Code)`.
+</div>
+
+<details><summary>🛟 claude --version still prints an old version after the installer</summary>
+
+An earlier install of Claude Code is found first, often one that came
+through `npm`. Remove it with `npm uninstall -g @anthropic-ai/claude-code`.
+Then close every terminal window, open a new one, and check again. If it
+still prints an old version, tell your instructor.
 
 </details>
 
-**Then:** close every terminal window. Open Windows Terminal again and run
-the checks again in Git Bash.
+<details><summary>🛟 The installer says "certificate", "fetch failed" or times out</summary>
+
+Your company's network is blocking the download, through a proxy or a
+firewall that inspects web traffic. Your instructor has a fix for it.
+
+⛔ **Stop here until your instructor has helped.** Send your instructor
+this message.
+
+```
+Lab: installing Claude Code fails with a network error (certificate, fetch failed or a timeout).
+```
+
+[Email it](mailto:?subject=Lab%3A%20the%20Claude%20Code%20install%20fails%20with%20a%20network%20error&body=Lab%3A%20installing%20Claude%20Code%20fails%20with%20a%20network%20error%20%28certificate%2C%20fetch%20failed%20or%20a%20timeout%29.) Type their address in the To field.
+
+Meanwhile, you can install the other tools.
+
+</details>
+
+**Check it again:** open a new terminal window and run `claude --version`.
+
+✅ It prints `2.1.228` or later, such as `2.1.312 (Claude Code)`.
+
+<button data-set="choice.m0-have-claude:yes">Done: check off Claude Code</button>
 
 </div>
 
-</div>
+<div data-show="choice.m0-have-code:no">
 
-**Visual Studio Code (VS Code):** install it too if you haven't yet. The
-check above doesn't cover it, but you use it in the lab's ✏️ steps.
+#### f. Visual Studio Code (VS Code)
 
 <div data-show="os:mac">
 
-**On Mac:** download it from https://code.visualstudio.com/download. Then
-drag **Visual Studio Code** into your **Applications** folder.
+**On Mac:**
 
-<details data-detail="extra" data-topic="terminal"><summary>ℹ️ Step by step: VS Code on Mac</summary>
-
-1. 🌐 **Browser:** open https://code.visualstudio.com/download.
+1. 🌐 **Browser:** open
+   [code.visualstudio.com/download](https://code.visualstudio.com/download).
 2. Click **Download for Mac**.
 3. Open the file from your Downloads folder.
 4. Drag **Visual Studio Code** into your **Applications** folder.
 5. Open VS Code from **Applications**.
 6. Click **Open** when macOS asks whether to open an app from the
    internet. VS Code's window opens.
-
-</details>
+7. Add the `code` command, which the check runs: in VS Code, press
+   **Cmd+Shift+P**, type `shell command`, and click
+   **Shell Command: Install 'code' command in PATH**. Then close all your
+   Terminal windows.
 
 </div>
 
 <div data-show="os:win">
 
-**On Windows:** download the User Installer from
-https://code.visualstudio.com/download. Then run it. It needs no
-administrator rights.
+**On Windows:** the User Installer needs no administrator rights.
 
-<details data-detail="extra" data-topic="terminal"><summary>ℹ️ Step by step: VS Code on Windows</summary>
-
-1. 🌐 **Browser:** open https://code.visualstudio.com/download.
+1. 🌐 **Browser:** open
+   [code.visualstudio.com/download](https://code.visualstudio.com/download).
 2. Click **Download for Windows**. Its file name starts with
    `VSCodeUserSetup`.
 3. Open the file from your Downloads folder.
 4. Accept the agreement. Click **Next** on each screen, keeping every
    default.
 5. Click **Install**, then **Finish**. VS Code's window opens.
-
-</details>
+6. Close all your terminal windows.
 
 </div>
 
-<details data-show="os:mac"><summary>🛟 An install or a check doesn't work on Mac</summary>
+**Check it again:** open a new terminal window and run `code --version`.
 
-- **"command not found" just after installing:** open a new Terminal window
-  and check again.
+✅ It prints a version, such as `1.106.2`, then two more lines.
 
-  If `claude` is still not found, its folder isn't on your PATH yet. Your
-  PATH is the list of folders your computer looks in for tools. In ⌨️
-  **Terminal**, run these two lines, then open a new window:
+<button data-set="choice.m0-have-code:yes">Done: check off VS Code</button>
 
-  ```
-  echo 'export PATH="$HOME/.local/bin:$PATH"' >> ~/.zshrc
-  source ~/.zshrc
-  ```
-
-  <details data-detail="extra" data-topic="terminal"><summary>ℹ️ What each line does</summary>
-
-  1. `echo 'export PATH=… >> ~/.zshrc`: Adds one line to the end of
-     `.zshrc`, the settings file Terminal reads each time a window opens.
-     That line tells Terminal to look for tools in `.local/bin` in your home
-     folder too. Claude Code's installer puts `claude` there.
-  2. `source ~/.zshrc`: Reads that settings file again in this window, so it
-     picks up the new line now. Every new window reads it by itself.
-
-  </details>
-
-- **EACCES or "permission denied" from npm:**
-  - Run the `npm install` line again with `sudo` in front, which runs it
-    as an administrator.
-  - When it asks for your Mac's password, type it, even though nothing
-    shows as you type.
-  - Then run `sudo chown -R $(id -u):$(id -g) ~/.npm` so npm's cache stays
-    yours.
-  - Never put `sudo` in front of the Claude Code line.
-- **No Open Anyway button for the GitHub CLI:** your company manages your
-  Mac. Tell your instructor before the day.
-- **An installer asks for an administrator's name and password:** your
-  company manages your Mac, so you can't install on it yourself. Tell your
-  instructor before the day.
-- **claude --version still prints an old version after the installer:**
-  an earlier install of Claude Code is found first. Tell your instructor.
-
-</details>
-
-<details data-show="os:win"><summary>🛟 An install or a check doesn't work on Windows</summary>
-
-- **"command not found" or "is not recognized" just after installing:**
-  close every terminal window, then open a new one. A new tab isn't enough.
-
-  If `claude` is still not found, its folder isn't on your PATH yet. Your
-  PATH is the list of folders Windows searches for tools. In ⌨️
-  **Terminal**, in PowerShell, run these two lines, then open a new window:
-
-  ```
-  $currentPath = [Environment]::GetEnvironmentVariable('PATH', 'User')
-  [Environment]::SetEnvironmentVariable('PATH', "$currentPath;$env:USERPROFILE\.local\bin", 'User')
-  ```
-
-  <details data-detail="extra" data-topic="terminal"><summary>ℹ️ What each line does</summary>
-
-  1. `$currentPath = [Environment]::GetEnvironmentVariable(…)`: Reads your
-     PATH and keeps a copy as `$currentPath` for the next line. `'User'`
-     means your own list, not the one for every account on the computer.
-  2. `[Environment]::SetEnvironmentVariable('PATH', …, 'User')`: Saves your
-     PATH again with `.local\bin` added at the end. That's the folder in
-     your user folder where Claude Code's installer puts `claude`. Only
-     windows you open after this see the change, so you open a new one.
-
-  </details>
-
-- **irm: command not found:** you're in Git Bash. Open PowerShell, as
-  above, and paste the line again.
-- **Git Bash isn't in Windows Terminal's Default profile list:**
-  - Run Git for Windows' installer again.
-  - On **Select Components**, tick
-    **Add a Git Bash Profile to Windows Terminal**.
-  - If you have no Windows Terminal at all, which can happen on Windows
-    10, install it from the Microsoft Store first.
-- **Windows asks for an administrator's password, or won't install:**
-  your company manages your computer, so you can't install on it yourself.
-  Tell your instructor before the day.
-- **EPERM or EBUSY from npm:** close every other terminal window and VS
-  Code. Then run the `npm install` line again.
-- **claude --version still prints an old version after the installer:**
-  an earlier install of Claude Code is found first. Tell your instructor.
-
-</details>
-
-<details><summary>🛟 It says "certificate", "fetch failed" or times out</summary>
-
-It's your company's network. Tell your instructor before the day.
-
-</details>
+</div>
 
 ### 4. Sign in to GitHub and get this guide
 
 <details data-detail="extra"><summary>ℹ️ Why this step</summary>
 
-You sign in once with `gh`. After that, git uses the same sign-in each time
+You sign in once, in your terminal, with `gh`. After that, git uses the same sign-in each time
 it clones or pushes. Cloning copies a repo from GitHub to your computer,
 and pushing sends your commits back. The guide you download also holds files
 you need later, such as the lab's settings script and the customer's inputs.
@@ -965,14 +1076,12 @@ Nothing you build in the lab goes to your company's GitLab.
 **If you have no account yet:** make one. It's free and takes about 5
 minutes.
 
-1. 🌐 **Browser:** open https://github.com/signup.
-2. Enter an email address you can read now, a password and a user name.
-   Any user name works. Your instructor uses it to invite you.
+1. 🌐 **Browser:** open [github.com/signup](https://github.com/signup).
+2. Enter an email address that you have access to and that isn't already
+   in use by a company account. Your username can be anything.
 3. Type the code GitHub emails you, and follow the screens.
-4. Send your instructor your user name. Their invite comes by email.
 
-✅ `https://github.com/<your user name>` shows your profile. Made it?
-<button data-set="github:personal">I have one now</button>
+Made it? <button data-set="github:personal">I have one now</button>
 
 </div>
 
@@ -1004,7 +1113,22 @@ instructor before the day.
 
 </div>
 
-<div data-ask="m0-gh-invite" data-gate data-options="yes|no" data-labels="Yes, accepted|Not yet">
+**Send your instructor your GitHub username.** They use it to invite you
+to this guide's repo, and the invite comes by email. Note your username:
+
+<div data-value="ghuser"></div>
+
+✅ Your profile opens at [https://github.com/\<your user name\>](https://github.com/).
+
+Then send your instructor this message:
+
+```
+Lab: please invite me to the lab guide repo. My GitHub username is <your user name>.
+```
+
+[Email it](mailto:?subject=Lab%3A%20please%20invite%20me%20to%20the%20lab%20guide%20repo&body=Lab%3A%20please%20invite%20me%20to%20the%20lab%20guide%20repo.%20My%20GitHub%20username%20is%20%3Cyour%20user%20name%3E.) Type their address in the To field.
+
+<div data-ask="m0-gh-invite" data-gate data-options="yes|no" data-labels="Yes|I haven't received it yet">
 
 **Have you accepted your instructor's invite to this guide's repo?**
 
@@ -1012,16 +1136,16 @@ instructor before the day.
 
 <div data-show="choice.m0-gh-invite:no">
 
-**If you haven't accepted it:** find the invite in your GitHub email, or at
-https://github.com/notifications. Click **Accept**. Then change your answer
-above to **Yes, accepted**.
+**If you haven't received it:** look for it in your GitHub email, or at
+[github.com/notifications](https://github.com/notifications). If it's there,
+click **Accept**, then change your answer above to **Yes**.
 
 ⛔ **Stop here until you've accepted it.** The next lines copy this guide
 from GitHub, and they fail without the invite. If you have no invite at all,
 send your instructor this message:
 
 ```
-Lab: no invite yet to the lab guide repo. My GitHub user name is <your user name>.
+Lab: no invite yet to the lab guide repo. My GitHub username is <your user name>.
 ```
 
 [Email it](mailto:?subject=Lab%3A%20no%20invite%20yet%20to%20the%20lab%20guide%20repo&body=Lab%3A%20no%20invite%20yet%20to%20the%20lab%20guide%20repo.%0AMy%20GitHub%20user%20name%20is%20) Type their address in the To field.
@@ -1086,8 +1210,10 @@ git -C ~/projects/hr-case-router-lab-guide remote get-url origin
 `gh auth login` shows a one-time code:
 
 - Press **Enter** to open a GitHub page.
-- Type the code there and approve.
+- Type the code from your terminal there, and approve.
 - Press **Enter** to answer any other question it asks.
+- If it asks you for another code, it may be your two-factor
+  authentication code, not the one-time code from your terminal.
 
 ✅ The last line prints
 `https://github.com/gapietro/hr-case-router-lab-guide.git`.
@@ -1112,15 +1238,16 @@ personal one or tell your instructor.
 
 </details>
 
-**Now switch to your own copy of this guide.** It's in the folder you just
-downloaded, and it saves your setup, ticks and notes as you go.
+**You will now switch to a different copy of this guide:** your own, in
+the folder you just downloaded. It saves your setup, checks and notes as you
+go.
 
-1. In this copy, click **Setup** in the top bar, then **Copy my setup**.
+1. Copy your setup from this copy: <button data-action="copy-setup">Copy my setup</button>
+   It's also under **Setup** in the top bar.
 2. Open your own copy. <span data-show="os:mac">**On Mac:** run this in a
    terminal: `open ~/projects/hr-case-router-lab-guide/LAB.html`.</span>
-   <span data-show="os:win">**On Windows:** open File Explorer and click
-   its address bar. Type
-   `%USERPROFILE%\projects\hr-case-router-lab-guide\LAB.html` and press
+   <span data-show="os:win">**On Windows:** press **Windows+R**, paste
+   `%USERPROFILE%\projects\hr-case-router-lab-guide\LAB.html`, and press
    **Enter**.</span>
 3. On its first screen, click **Paste your setup code** and paste. Click
    **Check this code**, then **Use this setup**.
@@ -1142,6 +1269,10 @@ are backed up first and put back at the end of the day.
 <div data-ask="m0-cc-before" data-options="yes|no" data-labels="Yes|No, this is my first time">
 
 **Have you used Claude Code on this computer before?**
+
+If you have, the lab saves your usual settings, to put them back when the
+lab is done. It counts if you used it in a terminal, in the desktop app's
+Code tab or in VS Code: they share the same settings.
 
 </div>
 
@@ -1189,9 +1320,11 @@ nothing else would tell you.
 
 </details>
 
-On a Pro or Max plan? 🌐 **Browser:** first, open **Settings > Privacy** in
-claude.ai and turn off model training, so Anthropic doesn't train its models
-on your chats.
+On a Pro or Max plan? 🌐 **Browser:** first, open
+[claude.ai](https://claude.ai). Click your name in the bottom left, then go
+to **Settings > Privacy**, and turn off model training, so Anthropic doesn't
+train its models on your chats. This option isn't available on an
+Enterprise plan.
 
 Claude Code in the browser runs in the cloud, not on your computer, so this
 lab uses the terminal or the desktop app instead.
@@ -1215,13 +1348,30 @@ claude
 
 </details>
 
+<details><summary>🛟 It says claude: No such file or directory</summary>
+
+This terminal window still remembers where an older install of Claude Code
+used to be. Close every terminal window, open a new one, and run the two
+lines again.
+
+If it still fails, an older install of Claude Code is found first. Go back
+to [Install the tools](#3-install-the-tools) and follow its 🛟 box
+about an old version.
+
+</details>
+
 Follow the screens:
 
-- Choose **Claude account with subscription**, or
-  **Anthropic Console account** if you pay per use.
-- Sign in in the browser.
-- When it asks if you trust this folder, pick **Yes** with the arrow keys.
-- If a screen asks you to approve your organisation's settings, approve
+- If you aren't signed in yet, choose **Claude account with
+  subscription**, or **Anthropic Console account** if you pay per use.
+  Then sign in in the browser.
+- When it asks **Quick safety check: Is this a project you created or one
+  you trust?**, choose **Yes, I trust this folder** and press **Enter**.
+- Notices may show next, such as what's new in Claude Code, a note about
+  auto mode, or a message from your company. Read them. You don't need to
+  do anything.
+- If it offers to try the new fullscreen renderer, choose **Not now**.
+- If a screen asks you to approve your organization's settings, approve
   them and tell your instructor.
 
 ✅ Under the input box it says `⏵⏵ auto mode on`.
