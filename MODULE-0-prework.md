@@ -2088,9 +2088,11 @@ grade can't go above 49 out of 100.
 
 </details>
 
-⌨️ **Terminal**, still in `~/projects/hr-case-router/app`:
+⌨️ **Terminal**. The first line takes you into your app's folder, in case
+this is a new window:
 
 ```
+cd ~/projects/hr-case-router/app
 head -1 .gitignore
 echo 'FAKE_TOKEN=do-not-use-0000' >> README.md
 git add .gitignore README.md
@@ -2099,15 +2101,18 @@ git commit -m "chore: initial scaffold"
 
 <details data-detail="extra" data-topic="git"><summary>ℹ️ What each line does</summary>
 
-1. `head -1 .gitignore`: Prints the first line of `.gitignore`, so you can
+1. `cd ~/projects/hr-case-router/app`: Goes into your app's folder, so the
+   lines below work on your app's repo. A new terminal window starts in
+   your home folder, where they would fail or change the wrong files.
+2. `head -1 .gitignore`: Prints the first line of `.gitignore`, so you can
    see it's the kit's allow list. git ignores every file the list doesn't
    name.
-2. `echo 'FAKE_TOKEN=do-not-use-0000' >> README.md`: Adds a fake secret to
+3. `echo 'FAKE_TOKEN=do-not-use-0000' >> README.md`: Adds a fake secret to
    the end of `README.md`. It's a line shaped like a token, to tempt the
    guard. `>>` adds to the file and doesn't replace what's there.
-3. `git add .gitignore README.md`: Stages the two files, which marks them to
+4. `git add .gitignore README.md`: Stages the two files, which marks them to
    go into the next commit.
-4. `git commit -m "chore: initial scaffold"`: Tries to save the staged files
+5. `git commit -m "chore: initial scaffold"`: Tries to save the staged files
    as your repo's first commit. Before git makes it, the guard reads every
    line being added. It should refuse the commit because of the token.
 
@@ -2147,7 +2152,7 @@ chmod +x .git/hooks/pre-commit
 
 </details>
 
-Run the four lines from the start of this step again.
+Run the five lines from the start of this step again.
 
 If it still isn't blocked, push nothing and tell your instructor.
 
