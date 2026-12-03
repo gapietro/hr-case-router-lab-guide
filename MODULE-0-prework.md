@@ -1922,7 +1922,32 @@ now-sdk init --appName "HR Case Router" --packageName hr-case-router --scopeName
 
 </details>
 
-✅ It ends with `Application created successfully.`
+✅ It ends with `Application created successfully.`, with no warning that
+your scope doesn't start with your instance's vendor prefix.
+
+<details><summary>🛟 It warns that your scope doesn't start with the vendor prefix</summary>
+
+It says
+`WARN: The scope name '…' does not start with your instance's vendor prefix 'x_…_'`.
+Your scope's prefix isn't your instance's, so the app may not install. The
+app was still made, so remove it and start again.
+
+1. ⌨️ **Terminal:** remove the app's folder:
+
+   ```
+   cd ~/projects/hr-case-router && rm -rf app
+   ```
+
+2. 🌐 Do step 11 again: look up `glide.appcreator.company.code` on your
+   instance. Or use the vendor prefix your instructor sent you. The
+   warning shows it too, between `x_` and the last `_`.
+3. In step 11, put your new scope in its box, such as `x_123456_hcr_ga`.
+   The commands above then show it.
+4. ⌨️ Run the three lines above again.
+
+✅ It ends with `Application created successfully.`, with no warning.
+
+</details>
 
 <details><summary>🛟 It fails, or you're not sure it worked</summary>
 
