@@ -267,8 +267,9 @@ each other; every term says what its DECISIONS row says, no more and no
 less; every way a run can end names the state its log row ends in; no
 term needs a ruling before code can be written; no term number clashes
 with an id in the LLD; each gate in Tests and gates can pass with these
-terms. For each MISSING row and each no, name the terms and the row, fix
-the terms, and read them back again.
+terms once the build is done. Files the lab supplies are in
+~/projects/hr-case-router-lab-guide/files/. For each MISSING row and each
+no, name the terms and the row, fix the terms, and read them back again.
 ```
 
 <details data-detail="extra"><summary>ℹ️ What this prompt does</summary>
@@ -278,7 +279,8 @@ is signed. It lists any decision no term covers, then answers six yes-or-no
 questions: do two terms contradict each other, does a term say more or less
 than its decision, does every way a run ends say what state it ends in,
 does a term still need a ruling, does a term number clash with the LLD's,
-and can every gate pass. It fixes each problem and reads the terms back
+and can every gate pass once the build is done. Your app has no code yet,
+so a gate is judged by the terms, not by today's repo. It fixes each problem and reads the terms back
 again. A gap caught here costs one reply, but after signing it costs a
 signed amendment, a written change to the record.
 

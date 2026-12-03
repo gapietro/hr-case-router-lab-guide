@@ -174,18 +174,24 @@ step builds on it.
 
    ```
    Read docs/DESIGN-HRCaseRouter.md and check it's ready to build. Change
-   nothing. Answer yes or no for each: every gate in §7 can pass as
-   written; no term needs a ruling before code can be written; no term
-   number clashes with an id in docs/LLD-HRCaseRouter.md; no two terms
-   contradict each other. For each no, name the terms.
+   nothing, and offer no change to code, commits or setup. Answer yes or
+   no for each: every gate in §7 can pass once the build is done (this
+   branch has no code or test setup yet); no term needs a ruling before
+   code can be written; no term number clashes with an id in
+   docs/LLD-HRCaseRouter.md; no two terms contradict each other. Files
+   the lab supplies are in ~/projects/hr-case-router-lab-guide/files/.
+   For each no, name the terms.
    ```
 
    <details data-detail="extra"><summary>ℹ️ What this prompt does</summary>
 
    Claude reads the design record, changes nothing, and answers four
-   readiness checks yes or no. It checks that every gate in §7 can pass as
-   written, that no term needs a ruling before code, and that no term number
-   clashes with an id in the LLD. It also checks that no two terms
+   readiness checks yes or no. It checks that every gate in §7 can pass once
+   the build is done, that no term needs a ruling before code, and that no
+   term number clashes with an id in the LLD. Your branch has no code yet,
+   and no test setup: the first story adds it. The lab's own files, such as
+   the script that closes the router's conversations, stay in this guide's
+   `files` folder. It also checks that no two terms
    contradict each other, such as one saying a tool writes nothing and
    another having it log something. For each no, Claude names the terms, and
    a signed amendment fixes it before the plan is drafted.
@@ -235,7 +241,8 @@ step builds on it.
 
 ✅ You see:
 
-- Claude answers four yeses.
+- Claude answers four yeses. A no that names your own terms is normal: the
+  🛟 below fixes it, and then you check again.
 - The last line of `git diff` starts `4 files changed`.
 - Both `grep` lines print nothing.
 - The last command prints your `hr-case-router` repo's address.
@@ -349,6 +356,13 @@ Then:
 - When it asks your name and role, type them, such as `Sam Lee, developer`.
 - Type `Commit only docs/DESIGN-HRCaseRouter.md on docs/plan.`
 - Run sub-steps 3 and 4 again.
+
+Claude offers to change code, split a commit or add a test tool on
+`docs/plan`? Reply `No.` This branch holds only the design files and the
+platform-rules test. The build adds the rest.
+
+Still a no after two amends? Stop, and ask your instructor to sit with you.
+They read the no with you, or give you a checkpoint to start Module 5 from.
 
 </details>
 
