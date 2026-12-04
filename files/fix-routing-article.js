@@ -15,8 +15,7 @@ if (gs.getCurrentScopeName() != 'rhino.global') throw new Error('STOP: set the s
         gs.info('STOP: no "HR routing guidance" article. The seed isn\'t installed: use the box "No routing rules, or no article".');
         return;
     }
-    var admin = new GlideRecord('sys_user');
-    admin.get('user_name', 'admin');
+    var me = gs.getUserID(); // the admin running this script owns the knowledge base and authors the article
 
     var kbId = art.getValue('kb_knowledge_base');
     var kb = new GlideRecord('kb_knowledge_base');
@@ -30,7 +29,7 @@ if (gs.getCurrentScopeName() != 'rhino.global') throw new Error('STOP: set the s
         kb.initialize();
         kb.setNewGuidValue(kbId);
         kb.setValue('title', 'Lab HR routing');
-        kb.setValue('owner', admin.getUniqueValue());
+        kb.setValue('owner', me);
         kb.setValue('active', true);
         if (!kb.insert()) {
             gs.info('STOP: the knowledge base could not be made: ' + kb.getLastErrorMessage() + ' Tell your instructor.');
@@ -42,7 +41,7 @@ if (gs.getCurrentScopeName() != 'rhino.global') throw new Error('STOP: set the s
     if (!art.getValue('article_type')) art.setValue('article_type', 'text');
     if (!art.getValue('number')) art.setValue('number', new NumberManager('kb_knowledge').getNextObjNumberPadded());
     if (!art.getValue('published')) art.setValue('published', new GlideDate().getValue());
-    if (!art.getValue('author')) art.setValue('author', admin.getUniqueValue());
+    if (!art.getValue('author')) art.setValue('author', me);
     art.setValue('latest', true);
     art.setWorkflow(false); // only these fields: no publishing flow, no new version
     art.update();
