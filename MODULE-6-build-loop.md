@@ -1031,34 +1031,15 @@ box, not this one.
 
 <details><summary>🛟 The article has no knowledge base, or no View Article link</summary>
 
-On some instances, the install brings the article but drops its knowledge
-base, `Lab HR routing`, with no error, although your seed has both. The
-article then names a knowledge base that isn't there: its **Knowledge
-base** field shows empty, and **View Article** is missing. Every run
-would be refused, because the article isn't published in a knowledge base.
+Sometimes the install drops the article's knowledge base,
+`Lab HR routing`. It isn't your code, so don't change it. The lab's setup
+puts the knowledge base back within a minute.
 
-It's the instance, not your code, so don't change the seed. A script in the
-lab's files makes the knowledge base for the article, and fills in the
-article fields the install left empty, such as its number. It never changes
-the article's text.
+1. Wait a minute.
+2. Reload the article. ✅ **Knowledge base** reads `Lab HR routing`, and
+   **View Article** is under **Related Links**.
 
-End impersonation if you're impersonating. As admin:
-
-1. Paste `https://dev123456.service-now.com/nav_to.do?uri=sys.scripts.modern.do`
-   into the address bar, press **Enter**, and pick **global**.
-2. ⌨️ Run
-   <span data-show="os:mac">**On Mac:**
-   `pbcopy < ~/projects/hr-case-router-lab-guide/files/fix-routing-article.js`</span>
-   <span data-show="os:win">**On Windows:**
-   `clip < ~/projects/hr-case-router-lab-guide/files/fix-routing-article.js`</span>.
-   Paste it there, and click **Run script**.
-
-   ✅ The output ends `Done.` and names the article's number and
-   `Lab HR routing`.
-
-   It says **STOP**? Do what it says, or tell your instructor what it
-   printed.
-3. Go back to sub-step 2, and open the article again.
+Still empty after two minutes? Tell your instructor.
 
 </details>
 
@@ -1170,6 +1151,8 @@ below that matches:
   that name.
 - Case B moved, or case A's reason doesn't fit the case: "It moved the Lab
   Locked Out case, or the reason doesn't fit the case".
+- **Reroute** shows a red message that a function "is not allowed in
+  scope": "Reroute says a function isn't allowed".
 - Anything else: "The note says the router didn't finish, or no box here
   fits". There, Claude finds the cause with you.
 
@@ -1383,6 +1366,29 @@ an answer, and every run ends `timed_out`. As admin:
    reroute the next case.
 
 No reply in 2, or the run times out again? Tell your instructor.
+
+</details>
+
+<details><summary>🛟 Reroute says a function isn't allowed</summary>
+
+Your app's code calls something the platform doesn't let an app's own code
+call. The red message names it, for example `Function changes is not
+allowed in scope`. It's a bug in the build, and Claude fixes it.
+
+🤖 **Claude:** paste this, with the red message's words in place of the
+example, then `go`:
+
+```
+Reroute fails on the instance with this red message: "Function changes is not allowed in scope". Find the call in src/, and replace it with one the scoped API allows (DECISIONS, P3). Add a test, fix it the same way as the last story, then build and install.
+```
+
+<details data-detail="extra"><summary>ℹ️ What this prompt does</summary>
+
+Claude finds the call the message names, swaps it for one an app may make,
+adds a test so it can't come back, and installs the fixed app. Then click
+**Reroute** again.
+
+</details>
 
 </details>
 

@@ -201,6 +201,10 @@ describe('Platform rules (docs/DECISIONS.md)', () => {
             for (const [call, instead] of Object.entries(banned)) {
                 if (text.includes(call)) bad.push(`${at(f)}: ${call} (${instead})`)
             }
+            // changes on a whole record (current.changes), never on a field (current.state.changes): even reading it
+            // throws. A record is current, previous, or a name such as gr, caseGr or caseRecord.
+            if (/(?<![\w$.])(current|previous|gr|[\w$]*(Gr|GR|Record))\s*\.\s*changes\b/.test(text))
+                bad.push(`${at(f)}: a record's changes (ask each field: getElements(), then each one's changes())`)
         }
         expect(bad).toEqual([])
     })
