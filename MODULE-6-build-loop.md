@@ -860,15 +860,24 @@ the log, the notes and the execution plan prove a run.
 
    - In the **Short description** search box, type `HR routing guidance`
      and press **Enter**.
-   - Open the top row. Its **Number** shows **(empty)**.
-   - Scroll inside the article body.
+   - Open the top row. Its **Number** may show **(empty)**: that's fine.
+   - Check **Knowledge base** reads `Lab HR routing` and **Workflow**
+     reads **Published**.
+   - Scroll to **Related Links**, below the form, and click
+     **View Article**.
 
-   ✅ **Workflow** is **Published**. The article has a section for
-   `Direct Deposit Inquiry`, handled by `Lab HR Team`, and another for
-   `Payroll Discrepancy`, handled by `Lab Locked Out`. Each ends in an
-   "Example request:" line, which the steps below paste.
+   The **Article body** may look empty on the form. That's how some
+   instances show a published article, so read it on **View Article**.
 
-   If there's no article, or sub-step 1 showed no rows, see the 🛟 box below.
+   ✅ The article has a section for `Direct Deposit Inquiry`, handled by
+   `Lab HR Team`, and another for `Payroll Discrepancy`, handled by
+   `Lab Locked Out`. Each ends in an "Example request:" line, which the
+   steps below paste.
+
+   If there's no article, or sub-step 1 showed no rows, see the 🛟 box
+   "No routing rules". If **Knowledge base** is empty, or there's no
+   **View Article** link, see the 🛟 box "The article has no knowledge
+   base".
 
 🌐 **Browser**, impersonate `hr.demo`, which means acting as that user:
 
@@ -1015,9 +1024,41 @@ the usual loop.
 When it's merged, do step 8 again. Then come back to sub-steps 1 and 2
 here.
 
-The article may be there while its knowledge base isn't: its
-**Knowledge base** field is empty. That gets the same fix. The seed must
-create the knowledge base in `src/` (DECISIONS, seed data).
+Is the article there, but its **Knowledge base** empty? That's the next
+box, not this one.
+
+</details>
+
+<details><summary>🛟 The article has no knowledge base, or no View Article link</summary>
+
+On some instances, the install brings the article but drops its knowledge
+base, `Lab HR routing`, with no error, although your seed has both. The
+article then names a knowledge base that isn't there: its **Knowledge
+base** field shows empty, and **View Article** is missing. Every run
+would be refused, because the article isn't published in a knowledge base.
+
+It's the instance, not your code, so don't change the seed. A script in the
+lab's files makes the knowledge base for the article, and fills in the
+article fields the install left empty, such as its number. It never changes
+the article's text.
+
+End impersonation if you're impersonating. As admin:
+
+1. Paste `https://dev123456.service-now.com/nav_to.do?uri=sys.scripts.modern.do`
+   into the address bar, press **Enter**, and pick **global**.
+2. ⌨️ Run
+   <span data-show="os:mac">**On Mac:**
+   `pbcopy < ~/projects/hr-case-router-lab-guide/files/fix-routing-article.js`</span>
+   <span data-show="os:win">**On Windows:**
+   `clip < ~/projects/hr-case-router-lab-guide/files/fix-routing-article.js`</span>.
+   Paste it there, and click **Run script**.
+
+   ✅ The output ends `Done.` and names the article's number and
+   `Lab HR routing`.
+
+   It says **STOP**? Do what it says, or tell your instructor what it
+   printed.
+3. Go back to sub-step 2, and open the article again.
 
 </details>
 
