@@ -225,25 +225,57 @@ aside.speaker{display:none}
   <div class="head"><p class="eyebrow">Agentic Build Lab · Pre-session · 60 minutes</p></div>
   <div class="body" style="justify-content:center">
     <h1>The speed of AI.<br><span class="hl">The quality of a senior developer.</span></h1>
-    <p class="sub">That's the goal of this method. This session walks us through the process of building responsibly with AI, and prepares us for the upcoming lab.</p>
+    <p class="sub">That is the goal of the method we use in the lab. This session explains the method, and prepares us for lab day.</p>
     <div class="cols cols-2 stretch">
       <div class="card">
         <p class="k">The next hour</p>
-        <p><strong>In the first half,</strong> we cover the why, the what and the how of building this way.</p>
-        <p><strong>In the second half,</strong> we get practical: setting up for the lab, and getting the pre-work done.</p>
+        <p><strong>First half:</strong> what we build, why we build it this way, and what lab day contains.</p>
+        <p><strong>Second half:</strong> the tools, the rules and the pre-work.</p>
       </div>
       <div class="card">
         <p class="k">Questions</p>
-        <p>Put them in the Teams chat at any time, or speak up and interrupt us.</p>
-        <p>This session is for you. If something isn't clear, say so: understanding it matters more than getting through the slides.</p>
+        <p>Write them in the Teams chat at any time, or interrupt us.</p>
+        <p>This session is for you. If something isn't clear, tell us.</p>
       </div>
     </div>
   </div>
-  <aside class="speaker">Start the recording, with captions on. Welcome. One line holds this session, and the lab: the speed of AI, with the quality of a senior developer. AI gives us the speed on its own. The quality comes from how we work with it, and that's what the lab teaches. The first half of this hour is the why, the what and the how. The second half is practical: the terminal, the rules and the pre-work, so nobody meets them for the first time at 09:00 on the day. Say this at the start, and mean it: interrupt us at any time. This session is for you, so there's no point in staying quiet when something isn't clear. Understanding is the part that matters most. The Teams chat works too. After each part, pause for 30 seconds: "Anything unclear so far?" Invite questions, but never call on anyone or ask for hands.</aside>
+  <aside class="speaker">Start the recording, with captions on. Welcome. One line holds this session, and the lab: the speed of AI, with the quality of a senior developer. AI gives us the speed. The quality comes from how we work with it, and the lab teaches that. The first half of this hour is what we build, why we build it this way, and what lab day contains. The second half is practical: the tools, the rules and the pre-work, so nobody sees them for the first time at 09:00 on lab day. Say this at the start, and mean it: interrupt us at any time. The Teams chat works too. After each part, stop for 30 seconds: "Anything unclear so far?" Invite questions, but never call on a person or ask for hands.</aside>
 </section>
 
-<!-- 2 Why: the problem -->
+<!-- 2 What we build: the use case, in the README's words -->
 <section class="slide slide--light" data-chrome="light">
+  <div class="head">
+    <p class="eyebrow">What · The app</p>
+    <h2>In one day, each of us builds the <span class="hl">HR Case Router.</span></h2>
+  </div>
+  <div class="body">
+    <div class="cols cols-32 stretch">
+      <div class="card card--accent">
+        <p class="k">The use case</p>
+        <p data-quote="README">When a new HR case comes in, an AI agent moves it to the assignment group or HR service that should work it. It adds a work note that says why it chose that one.</p>
+        <p data-quote="README">If it can't route a case or a safety check stops the move, the case stays where it is. The work note says why.</p>
+        <p data-quote="README">If a fulfiller thinks a case is in the wrong place, they can click <strong>Reroute</strong>. The agent then routes it again in the same way.</p>
+        <p class="small">A fulfiller is someone who works HR cases.</p>
+      </div>
+      <div class="col">
+        <div class="card">
+          <p class="k">How we build it</p>
+          <p data-quote="README">You'll tell Claude Code how the app should work and which checks it must pass, and it will write the code.</p>
+          <p>Nobody needs to write code.</p>
+        </div>
+        <div class="card">
+          <p class="k">Where it runs</p>
+          <p>Each of us has our own lab instance, with demo data. The lab never uses a production instance.</p>
+        </div>
+      </div>
+    </div>
+    <p class="say">The app is small. The method is the thing we learn.</p>
+  </div>
+  <aside class="speaker">Before the method, the app. Each of us builds the same small app in one day: the HR Case Router. Read the use case out. An AI agent routes each new HR case, and writes a work note that gives its reason. When it can't route a case, the case stays where it is, with a note. A fulfiller, the person who works HR cases, can click Reroute. We tell Claude Code how the app must work and which checks it must pass, and Claude Code writes the code. Nobody is expected to write code. Each of us works alone on lab day, on our own lab instance, never on production. The app is small on purpose: the method is what we take home, and the next slides explain it.</aside>
+</section>
+
+<!-- 3 Why: the problem -->
+<section class="slide slide--dark" data-chrome="dark">
   <div class="head">
     <p class="eyebrow">Why · The problem</p>
     <h2>AI gives us the speed. <span class="hl">The quality isn't guaranteed.</span></h2>
@@ -252,146 +284,76 @@ aside.speaker{display:none}
     <div class="cols cols-3 stretch">
       <div class="card">
         <p class="k">Fast, and often better</p>
-        <p>AI can write code far faster than a person can, and in most cases better.</p>
-        <p>Agentic coding tends to go wrong somewhere else: when the AI makes its own decisions, with no input from a person.</p>
+        <p>AI writes code much faster than a person, and often better.</p>
+        <p>The problems start when the AI makes the decisions, and no person checks them.</p>
       </div>
       <div class="card">
         <p class="k">A likely answer</p>
-        <p>When an AI decides for itself, it picks a likely answer. A likely answer can be wrong and still sound right.</p>
+        <p>When an AI decides, it gives a likely answer. A likely answer can be wrong and still sound right.</p>
         <p data-quote="README">Claude's summary is its best guess, and it can be wrong.</p>
-        <p>That's why a person stays in the loop: to decide, and to check.</p>
       </div>
       <div class="card card--accent">
         <p class="k">It runs in production</p>
-        <p>In real work, what we build ends up running on a production instance.</p>
-        <p>So we have to understand how the code works, and the logic behind it. That's how we keep problems off a live system.</p>
+        <p>In real work, the app we build runs on a production instance.</p>
+        <p>So we must understand how the app works, and why, before it gets there.</p>
       </div>
     </div>
-    <p class="say">The question isn't whether AI can build it. It's whether we can trust what it built.</p>
+    <p class="say">The question isn't "Can AI build it?" The question is "Can we trust what it built?"</p>
   </div>
-  <aside class="speaker">Start with the problem. AI writes code far faster than a person can, and in most cases better. But writing the code was never the hard part of a ServiceNow build: the decisions are. Left to make them on its own, with no input from a person, an AI picks a likely answer and keeps going. That's where agentic coding goes wrong. A likely answer can be wrong and still sound right. It will tell us the work is done, and it isn't lying: it's guessing. So a person stays in the loop, to decide and to check. On ServiceNow that matters more than in most places, because what we build acts on real records. In the lab we each use our own instance, never production. In real work this code runs in production, so the people responsible for it have to understand how it works, and the logic behind it. If nobody does, nobody can say what it will do to a live system. So the question for this hour isn't whether AI can build the app. It's whether we can trust what it built, and how we'd know.</aside>
+  <aside class="speaker">Start with the problem. AI writes code much faster than a person, and often better. But writing the code was never the hard part of a ServiceNow build: the decisions are. When an AI makes them with no person to check, it gives a likely answer and continues. A likely answer can be wrong and still sound right. The AI tells us the work is done. It isn't lying: it's guessing. On ServiceNow this matters a lot, because the app acts on real records. In the lab, each of us uses a lab instance, never production. In real work, this code runs in production, so the people responsible for it must understand how it works, and why. So the question for this hour isn't whether AI can build the app. It's whether we can trust what it built, and how we would know.</aside>
 </section>
 
-<!-- 3 Why: the standard -->
-<section class="slide slide--dark" data-chrome="dark">
-  <div class="head">
-    <p class="eyebrow">Why · The standard</p>
-    <h2>Senior quality comes from six habits, <span class="hl">not from writing the code.</span></h2>
-  </div>
-  <div class="body">
-    <table class="ideas">
-      <thead><tr><th style="width:27%">The habit</th><th>What it means</th><th style="width:31%">Where we'll see it on the day</th></tr></thead>
-      <tbody>
-        <tr><td>A person decides at each milestone</td><td>A person decides whether the work may go further.</td><td>MERGE, INSTALL, DEMO, HANDOFF</td></tr>
-        <tr><td>A design agreed first</td><td>What will be built, how and why, agreed and understood before any code.</td><td>The design record, from Module 4</td></tr>
-        <tr><td>A check that can fail</td><td>It must pass before work moves on, and it runs the same way every time.</td><td>The guard on every commit, the tests on every story</td></tr>
-        <tr><td>Evidence, not someone's word</td><td>Evidence is something anyone can look at or run again. A claim is someone's word.</td><td>A command's output, not Claude's summary of it</td></tr>
-        <tr><td>A written record</td><td>Plans, decisions and progress live in files, not in someone's head.</td><td><code>catches.md</code>, the backlog, the session note</td></tr>
-        <tr><td>An AI's answer, treated as a draft</td><td>An AI gives a likely answer, not a certain one. It's a draft until a check passes.</td><td>Claude itself: a likely answer, until a check says otherwise</td></tr>
-      </tbody>
-    </table>
-    <p>None of this is new: it's what good dev teams already do. An AI won't keep these habits on its own, so the process makes each one a step.</p>
-  </div>
-  <aside class="speaker">The last slide left a question: can we trust what the AI built? So ask what makes a senior developer's work trusted. It isn't writing the code: AI does that faster, and often better. It's these six habits, and each one is about deciding, understanding or checking. The first two keep a person in the loop: a person decides, and the design is agreed and understood before any code. If we keep two more, we keep the check and the evidence: a check only counts if it could have failed, and evidence is something we can run again ourselves, not someone's word, Claude's included. An AI won't keep these habits on its own. The process has to give them to it, and that's the next slide.</aside>
-</section>
-
-<!-- 4 Why: the method -->
+<!-- 4 Why: the method, and its six habits. The habits appear here once; later slides only name them. -->
 <section class="slide slide--light" data-chrome="light">
   <div class="head">
     <p class="eyebrow">Why · The method</p>
     <h2>The AI assists. <span class="hl">Engineers make the final call.</span></h2>
   </div>
   <div class="body">
-    <div class="cols cols-23 stretch">
-      <div class="card card--accent">
-        <p class="k">People stay in the loop</p>
-        <p>AI helps with every part: the app's requirements, its design and architecture, and the key decisions before it reaches an instance.</p>
-        <p>An engineer makes the final call on each. So we read what the AI produces, question it, and decide.</p>
-        <p>We approve the design before any code is written, so we know how the app works, and why.</p>
-      </div>
-      <div class="card">
-        <p class="k">The six habits, as steps nobody can skip</p>
-        <ul>
-          <li><strong>A person decides at every milestone.</strong> An instance changes only when its owner says so.</li>
-          <li><strong>The design is agreed before anything is built.</strong> Then it's split into small stories, so a wrong turn costs one story.</li>
-          <li><strong>We write the test before the code, and watch it fail.</strong> That proves the test can catch a mistake, so the AI can't pass it with code that only looks finished. This is test-driven development.</li>
-          <li><strong>We read what a command printed,</strong> not a summary of it.</li>
-          <li><strong>Decisions and progress go in files as we go,</strong> so anyone can pick the work up.</li>
-          <li><strong>The builder doesn't grade the build.</strong> Someone else reviews it, and that goes for Claude too.</li>
-        </ul>
-      </div>
-    </div>
+    <p>A senior developer's quality comes from six habits. An AI doesn't keep these habits by itself, so the method makes each habit a step.</p>
+    <table class="tools">
+      <thead><tr><th style="width:27%">The habit</th><th>What we do in the lab</th></tr></thead>
+      <tbody>
+        <tr><td>A person decides at each milestone</td><td>An engineer approves the work before it continues. An instance changes only when its owner says so.</td></tr>
+        <tr><td>A design agreed first</td><td>We agree the design before any code is written. Then we split it into small pieces of work.</td></tr>
+        <tr><td>A check that can fail</td><td>We write each test before the code, and we see the test fail. This is test-driven development.</td></tr>
+        <tr><td>Evidence, not someone's word</td><td>We read what a command printed. We don't rely on a summary of it.</td></tr>
+        <tr><td>A written record</td><td>Decisions and progress go into files, so another team can continue the work.</td></tr>
+        <tr><td>An AI's answer, treated as a draft</td><td>An answer is a draft until a check passes. A different reviewer checks the build, not the builder.</td></tr>
+      </tbody>
+    </table>
+    <p class="say">The result depends on the method, not on the person who writes the prompts.</p>
   </div>
-  <aside class="speaker">This is the method in one line: the AI assists; engineers make the final call. This isn't engineers doing the thinking by hand while AI only writes the code. AI helps with every part: it drafts the requirements, advises on the design, and questions it. But an engineer makes the final call on each: the requirements, the design and architecture, and the key decisions before the app reaches an instance. So we read what the AI produces, question it, and decide. Then the AI does the typing, and it's very good at it. On the right are the last slide's six habits, in the same order, each one now a step in the process, so none depends on anyone remembering. Take the tests. Writing a test before the code sounds backwards, and that's the usual first reaction. But if the AI writes the code and then its tests, the tests pass because they were written to pass. Written first, a test has to fail, because the code isn't there yet. Seeing it fail proves it can catch a mistake. The name for this is test-driven development. And we approve the design before any code is written, so we know how the app works, and why: that's what lets us put it on a live system. Nobody is expected to write code on the day.</aside>
+  <aside class="speaker">This is the method in one line: the AI assists, and engineers make the final call. AI helps with every part: it drafts the requirements, gives advice on the design, and writes the code. An engineer makes the decision on each part. What makes a senior developer's work trusted? Not the typing: AI does that faster. It's these six habits. Each one is about deciding, understanding or checking. None of them is new: good development teams already work this way. An AI doesn't keep them by itself, so the method makes each one a step that nobody can skip. Explain one habit in full: the test. To write a test before the code sounds wrong at first. But if the AI writes the code and then its tests, the tests pass because they were written to pass. A test written first must fail, because the code doesn't exist yet. When we see it fail, we know it can find a mistake. What do we get? We keep the AI's speed, because mistakes are found in the design, where a fix is one sentence, and not in code, where a fix is a rebuild. The quality is consistent, because it depends on the method and not on the person who writes the prompts. The app is ready for production, because we approved its design. And the design, the decisions and the grade are in files that the people who asked for the app can read. This is how the AI Foundry builds with AI. On lab day we don't ask anyone to believe it: we count what the method found.</aside>
 </section>
 
-<!-- 5 Why: what we get -->
-<section class="slide slide--dark" data-chrome="dark">
-  <div class="head">
-    <p class="eyebrow">Why · What we get</p>
-    <h2>AI's speed, a senior developer's quality, <span class="hl">whoever is prompting.</span></h2>
-  </div>
-  <div class="body">
-    <div class="cols cols-3 stretch">
-      <div class="card">
-        <p class="k">The speed, kept</p>
-        <p>The AI writes fast, and less gets rebuilt.</p>
-        <p>A gap found in the design costs a sentence to fix. Found in code, it costs a rebuild.</p>
-      </div>
-      <div class="card">
-        <p class="k">Consistent quality</p>
-        <p>The result rests on the process, not on who was prompting that day.</p>
-      </div>
-      <div class="card">
-        <p class="k">Ready for production</p>
-        <p>We know how the app works, and why, before it reaches a live system.</p>
-      </div>
-      <div class="card">
-        <p class="k">A trail anyone can follow</p>
-        <p>The design, the decisions and the grade live in files. The people who asked for the app can read them, and another team can pick the work up.</p>
-      </div>
-      <div class="card">
-        <p class="k">Our job changes</p>
-        <p>AI helps us with every part, and writes the code. We read, question and make the final call.</p>
-      </div>
-      <div class="card card--accent">
-        <p class="k">See for ourselves</p>
-        <p>On the day, a grade judges each build the way a demanding senior engineer would. Then we count what the process caught.</p>
-      </div>
-    </div>
-    <p class="say">This is how the AI Foundry builds with AI. The lab is that method, in one day.</p>
-  </div>
-  <aside class="speaker">This is what we get, and why the AI Foundry builds this way. We keep the AI's speed. That sounds wrong at first, with a morning of reading before any code, but the time goes where mistakes are cheap, so less gets rebuilt later. The quality is consistent: the result rests on the process, so it doesn't depend on who was prompting that day. The app is ready for production, because we approved its design and know how it works, and why. And there's a trail: a design a person signed, the decisions made along the way, and a grade, all in files that the people who asked for the app can read, and another team can pick up. Our job changes too. AI helps us with every part, and we read, question and make the final call: those are the skills the lab practises. Don't take our word for any of it. On the day a grade judges each build, the way a demanding senior engineer would, and then we count what the process caught. The guide says it well: the count makes the case for working this way, or against it. Opinion doesn't.</aside>
-</section>
-
-<!-- 6 What: the five stages -->
+<!-- 5 What: the five stages -->
 <section class="slide slide--light" data-chrome="light">
   <div class="head">
     <p class="eyebrow">What · The method's five stages</p>
     <h2>Five stages. Each ends with an engineer's decision, written down.</h2>
   </div>
   <div class="body">
-    <table class="process" data-stages>
-      <thead><tr><th style="width:15%">Stage · click one</th><th style="width:17%">On the day</th><th>What we do</th><th style="width:24%">The habit at work</th></tr></thead>
+    <table class="tools" data-stages>
+      <thead><tr><th style="width:17%">Stage · click one</th><th style="width:22%">When</th><th>What we do</th></tr></thead>
       <tbody>
-        <tr><td><button type="button" class="more" data-more="consult">1 · Consult</button></td><td>Modules 1 and 2</td><td>We settle what the app must do, and how each part should be built. AI drafts and advises; we question it.</td><td>An AI's answer, treated as a draft</td></tr>
-        <tr><td><button type="button" class="more" data-more="design">2 · Design</button></td><td>Modules 3 to 5</td><td>We check the facts on our own instance, agree the design, and split it into small stories. Nothing is built yet.</td><td>A design agreed first</td></tr>
-        <tr><td><button type="button" class="more" data-more="build">3 · Build</button></td><td>Module 6</td><td>The AI writes the code, one story at a time. Each test is written first, and a review follows.</td><td>A check that can fail</td></tr>
-        <tr><td><button type="button" class="more" data-more="review">4 · Quality review</button></td><td>Module 7, and after the workshop</td><td>Someone who didn't build it grades it, then tries to break it.</td><td>Evidence, not someone's word</td></tr>
-        <tr><td>5 · Handover</td><td>After the workshop</td><td>We write down how to run the app, and test that another team could.</td><td>A written record</td></tr>
+        <tr><td><button type="button" class="more" data-more="consult">1 · Consult</button></td><td>Modules 1 and 2</td><td>We agree what the app must do, and how to build each part. The AI drafts and gives advice. We question it.</td></tr>
+        <tr><td><button type="button" class="more" data-more="design">2 · Design</button></td><td>Modules 3 to 5</td><td>We check the facts on our own instance. We agree the design. We split it into small pieces of work. Nothing is built yet.</td></tr>
+        <tr><td><button type="button" class="more" data-more="build">3 · Build</button></td><td>Module 6</td><td>The AI writes the code, one piece at a time. Each test is written first. A review follows.</td></tr>
+        <tr><td><button type="button" class="more" data-more="review">4 · Quality review</button></td><td>Module 7, and after the lab</td><td>A reviewer who didn't build the app grades it. After the lab, a partner tries to make it fail.</td></tr>
+        <tr><td>5 · Handover</td><td>After the lab</td><td>We write down how to run the app. Then we test that another team can run it.</td></tr>
       </tbody>
     </table>
-    <p><strong>The sixth habit runs through all five:</strong> a person decides at each milestone.</p>
-    <p><strong>Module 8 closes the day:</strong> we count the mistakes each stage stopped, to see what working this way was worth.</p>
+    <p><strong>Module 8 ends lab day:</strong> we count the mistakes that each stage stopped. The count shows what the method was worth.</p>
   </div>
-  <aside class="speaker">That was the why. Now the what. This is the method the AI Foundry uses on real builds, squeezed into one day. The six habits from the last slides are built into five stages, and the last column says which habit each stage puts to work. Five stages, five habits. The sixth runs through all of them: AI helps in every stage, and each ends with an engineer's decision, written down. Each underlined stage name is a button: click one and a panel shows that stage's modules, with what happens in real work, why it matters and the mindset to bring. Esc closes it. Open one when someone asks, and skip it otherwise. That's the final call, made five times, and each time it goes into a document: the requirements, the design, the plan, the grade, the runbook. Whoever picks the work up next can read what was decided, and why. The earlier the stage, the cheaper its catch: that's why the day starts with reading, not code. Stages 1 and 2 fill the morning. Stage 3 is the build. Stage 4 starts on the day with the grade, and finishes after the workshop, with stage 5.</aside>
+  <aside class="speaker">That was the why. Now the what. This is the method the AI Foundry uses on real builds, made to fit one day. It has five stages. AI helps in each stage, and each stage ends with an engineer's decision, written down: the requirements, the design, the plan, the grade, the runbook. The person who continues the work can read what was decided, and why. Each underlined stage name is a button: click one and a panel shows that stage's modules, with what happens in real work, why it matters and the mindset to bring. Esc closes it. Open one when someone asks. The earlier the stage, the cheaper the fix: that's why lab day starts with reading, not code. Stages 1 and 2 fill the morning. Stage 3 is the build. Stage 4 starts on lab day with the grade, and finishes after the lab, with stage 5.</aside>
 </section>
 
-<!-- 7 What: the day -->
+<!-- 6 What: the day -->
 <section class="slide slide--light" data-chrome="light">
   <div class="head">
-    <p class="eyebrow">What · The day</p>
-    <h2>Eight modules on the day. Each one leaves us with something.</h2>
+    <p class="eyebrow">What · Lab day</p>
+    <h2>Eight modules on lab day. Each one ends with a result.</h2>
   </div>
   <div class="body">
     <div class="cols cols-2 day-split">
@@ -427,109 +389,135 @@ aside.speaker{display:none}
       </div>
     </div>
   </div>
-  <p class="next">Next: the guide</p>
-  <aside class="speaker">This is the day's timetable, as it is in the guide, set against the five stages. The morning is stages 1 and 2: we decide what to build, and how, and nothing is built. The module names are the guide's: a PRD is the requirements document, and an LLD is the low-level design. The afternoon is stages 3 and 4: the AI builds from 12:55, and at 14:15 the app installed with its AI agent working live. Then the grade, and the count. Break it comes after the workshop, in After the workshop Part 2. The times are a plan, not a promise. We each work alone on the day; after the workshop, a partner attacks each app. Two things to say now, a week ahead. Falling behind is expected on a day like this: a checkpoint from an instructor is the normal fix, not a failure. And the day counts catches, the real mistakes the process stops: don't hunt for them, and don't invent them. Before all of this comes the pre-work: the last part of this session walks through it.</aside>
+  <aside class="speaker">This is the timetable for lab day, as it is in the guide. The morning is stages 1 and 2: we decide what to build, and how, and nothing is built. The module names are the guide's: a PRD is the requirements document, and an LLD is the low-level design. The afternoon is stages 3 and 4: the AI builds from 12:55, and at 14:15 the app is installed, with its AI agent working live. Then the grade, and the count. The times are a plan, not a promise. Each of us works alone on lab day. After the lab, a partner tests each app. Two things to say now, a week before. First: to fall behind is normal on a day like this. A checkpoint from an instructor is the usual fix, not a failure. Second: the day counts catches, the real mistakes that the method stops. Don't look for them, and don't invent them. The pre-work comes before all of this: the last part of this session explains it.</aside>
 </section>
 
-<!-- 8 What: the guide, shown live -->
+<!-- 7 What: the guide, shown live -->
 <section class="slide slide--dark" data-chrome="dark">
   <div class="head">
     <p class="eyebrow">What · The guide</p>
-    <h2>One guide for the whole lab. Every module has the same shape.</h2>
+    <h2>One guide for the whole lab. Every module has the same structure.</h2>
   </div>
   <div class="body">
     <div class="cols cols-2 stretch">
       <div class="card">
-        <p class="k">Every module, top to bottom</p>
+        <p class="k">Every module, from top to bottom</p>
         <ol>
-          <li><strong>How long it takes,</strong> and a short summary of what we'll do.</li>
+          <li><strong>The time it takes,</strong> and a short summary.</li>
           <li><strong>Why are we doing this?</strong> A short box: what happens in real work, why it matters, and the mindset to bring.</li>
-          <li><strong>The steps,</strong> numbered. Each one is labelled with where to do it: 🤖 in Claude, ⌨️ in our own terminal.</li>
-          <li><strong>A ✅ check after a step,</strong> so we know it worked. If it didn't, a 🛟 box under it has the fix.</li>
-          <li><strong>Results:</strong> a list of what we finished in that module.</li>
+          <li><strong>The numbered steps.</strong> A label on each step shows where to do it: 🤖 in Claude, ⌨️ in your own terminal window.</li>
+          <li><strong>A ✅ check after a step.</strong> It tells you that the step worked. If it didn't, a 🛟 box below it has the fix.</li>
+          <li><strong>Results:</strong> a list of what you finished in that module.</li>
         </ol>
       </div>
       <div class="card card--accent">
         <p class="k">The bar at the top of the guide</p>
         <ul>
-          <li><strong>Setup:</strong> tell the guide which computer we use, and where we run Claude Code. It then shows only the steps that fit.</li>
+          <li><strong>Setup:</strong> tell the guide which computer you use, and where you run Claude Code. The guide then shows only your steps.</li>
           <li><strong>Detail level:</strong> how much the guide explains. Choose <strong>Explain more</strong>, and its help boxes open.</li>
-          <li><strong>Search:</strong> find any step, or type an error message to find its fix.</li>
-          <li><strong>Notes:</strong> keep our own notes and bookmarks as we go.</li>
-          <li><strong>Stuck?:</strong> opens the fixes for the step we're on.</li>
+          <li><strong>Search:</strong> find any step. Type an error message to find its fix.</li>
+          <li><strong>Notes:</strong> keep your own notes and bookmarks.</li>
+          <li><strong>Stuck?:</strong> opens the fixes for the step you are on.</li>
         </ul>
       </div>
     </div>
-    <p>The guide follows the habits it teaches: steps end with a check that can fail, and modules end with a written record.</p>
+    <p>New to these tools? Start at <strong>Explain more</strong>. You can change it at any time.</p>
   </div>
-  <aside class="speaker">Open the guide's link and show it live. First the shape, on the pre-work: its time, a numbered step with its label, a check, and a closed fix box. One word to explain while the guide is open: it calls your company "the customer" throughout, because its copy has no company names in it. The customer is you. Every module on the day has the same shape, and opens with a short box: why are we doing this? Slide 6's stage buttons show those boxes, stage by stage. The guide follows the habits it teaches: its steps end with a check that can fail, and every module ends with a written record of what we finished. Then the top bar. The Setup button, first in the top bar, holds the setup: the computer, and where Claude Code runs. Beside it, click Detail level and choose Explain more: help boxes open, and the guide's words are explained where we first meet them. Unsure? Start at Explain more. It never resets anyone's answers or loses their place. Going the other way is fine too: Show steps only hides the newcomer help, and keeps every check and fix. Nobody needs to know who switched. Then the rest of the bar, one move each. Search: type could not resolve and choose the result: it opens that fix in Pre-work step 4. Notes: click the bookmark beside a step's title, and it's in the Notes panel; write a note on the step there, and Download my notes keeps a copy. Stuck?: it opens the fixes for the step on screen, and a message to copy for an instructor, never for Claude. Back in Setup, Copy my setup carries the answers between the link and a downloaded copy. Short of time? Keep Detail level and Stuck?, and drop the rest. That's the first half. Pause here for questions before the practical part.</aside>
+  <aside class="speaker">Open the guide's link and show it live. First the structure, on the pre-work: its time, a numbered step with its label, a check, and a closed fix box. One word to explain while the guide is open: it calls your company "the customer" on every page, because its copy has no company names in it. The customer is you. Every module on lab day has the same structure, and opens with a short box: why are we doing this? The stage buttons two slides back show those boxes, stage by stage. Then the top bar. The Setup button, first in the top bar, holds the setup: the computer, and where Claude Code runs. Beside it, click Detail level and choose Explain more: help boxes open, and the guide explains its words where they first appear. It never resets anyone's answers or loses their place. The other direction is fine too: Show steps only hides the help for newcomers, and keeps every check and fix. Nobody needs to know who changed it. Then the rest of the bar, one action each. Search: type could not resolve and choose the result: it opens that fix in Pre-work step 4. Notes: click the bookmark beside a step's title, and it's in the Notes panel; write a note on the step there, and Download my notes keeps a copy. Stuck?: it opens the fixes for the step on screen, and a message to copy for an instructor, never for Claude. Short of time? Show Detail level and Stuck?, and leave the rest. That's the first half. Stop here for questions before the practical part.</aside>
 </section>
 
-<!-- 9 The practical part: the tools, and what each one is for -->
+<!-- 8 The practical part: the tools, and what each one is for -->
 <section class="slide slide--dark" data-chrome="dark">
   <div class="head">
     <p class="eyebrow">The practical part · The tools</p>
-    <h2>The tools we'll use, and what each one is for</h2>
+    <h2>The tools you'll use, and what each one does</h2>
   </div>
   <div class="body">
     <table class="tools">
-      <thead><tr><th style="width:19%">Tool</th><th style="width:36%">In plain English</th><th>Why the lab needs it</th></tr></thead>
+      <thead><tr><th style="width:19%">Tool</th><th style="width:36%">What it is</th><th>Why the lab needs it</th></tr></thead>
       <tbody>
-        <tr><td>A ServiceNow instance</td><td>Our own copy of ServiceNow, for the lab only</td><td>It's where the app runs. Each of us gets one, with demo data.</td></tr>
-        <tr><td>A terminal</td><td>A window where we type commands</td><td>Claude Code runs in it, and so do our own checks.</td></tr>
-        <tr><td>Claude Code</td><td>Claude, working in our project folder</td><td>It reads and writes the files, and runs the commands. We make the decisions.</td></tr>
-        <tr><td>The kit</td><td>An add-on for Claude Code</td><td>It gives Claude the lab's stages: consult, design, plan, build and grade.</td></tr>
-        <tr><td>ServiceNow SDK</td><td>ServiceNow's tool for building an app from files</td><td>It builds the app, and installs it on the instance.</td></tr>
-        <tr><td>git and GitHub</td><td>git keeps the project's history. GitHub keeps a copy online</td><td>The plan, the stories and the reviews live there. It's our written record.</td></tr>
-        <tr><td>VS Code</td><td>A free code editor</td><td>We open and read the files Claude writes in it.</td></tr>
-        <tr><td>Node.js</td><td>Runs JavaScript programs on a computer</td><td>The SDK and the app's tests run on it.</td></tr>
+        <tr><td>A ServiceNow instance</td><td>Your own copy of ServiceNow, for the lab only</td><td>The app runs there. An instructor gives you one, with demo data.</td></tr>
+        <tr><td>A terminal</td><td>A window where you type commands</td><td>Claude Code runs in it. You run your own checks in it too.</td></tr>
+        <tr><td>Claude Code</td><td>Claude, working in your project folder</td><td>It reads and writes the files, and runs the commands. You make the decisions.</td></tr>
+        <tr><td>The kit</td><td>A plugin for Claude Code</td><td>It gives Claude the lab's stages: consult, design, plan, build and grade.</td></tr>
+        <tr><td>ServiceNow SDK</td><td>ServiceNow's tool that builds an app from files</td><td>It builds the app, and installs it on your instance.</td></tr>
+        <tr><td>Git, GitHub and GitHub CLI</td><td>Git saves the history. GitHub keeps a copy online. GitHub CLI connects them</td><td>The plan and the reviews are kept there. It's the written record.</td></tr>
+        <tr><td>VS Code</td><td>A free program that opens files</td><td>You read Claude's files in it.</td></tr>
+        <tr><td>Node.js</td><td>A program that runs JavaScript programs</td><td>The SDK and the app's tests run on it.</td></tr>
       </tbody>
     </table>
-    <p>Nothing to install today. The pre-work checks what each computer already has, and installs the rest, step by step.</p>
+    <p>Install nothing today. The pre-work checks what your computer has, and installs the rest, one step at a time.</p>
   </div>
-  <aside class="speaker">Now the practical half. We've seen what we'll do; this is what we'll do it with. Eight tools, and nobody needs to know them yet. Take them in three groups. Where the app lives: a ServiceNow instance, one each, for the lab only. Who does the work: Claude Code, in a terminal, with the kit, an add-on that gives it the lab's five stages. And what builds and records it: the ServiceNow SDK turns files into an app on the instance, git and GitHub keep the history and the plan, VS Code is for reading what Claude wrote, and Node.js runs underneath. Nothing to install today: the pre-work checks what each computer has and installs only what's missing. One of these tools needs a closer look, because it's where people go wrong: Claude Code. We come to it after the skills and the rules.</aside>
+  <aside class="speaker">Now the practical half. We saw what we'll do; this is what we'll do it with. Eight tools, and nobody needs to know them yet. Take them in three groups. Where the app runs: a ServiceNow instance, one each, for the lab only. What does the work: Claude Code, in a terminal, with the kit, a plugin that gives it the lab's five stages. And what builds and records it: the ServiceNow SDK makes an app on the instance from files; Git, GitHub and GitHub CLI keep the history and the plan; VS Code is for reading what Claude wrote; and Node.js runs below them. Install nothing today: the pre-work checks what each computer has and installs only what's missing. One of these tools needs more time, because it's where people make mistakes: Claude Code. That's the next slide. Before moving on, start the anonymous poll: two questions, "How often do you use a terminal?" and "How often do you use Claude Code?", each from "never" to "every day".</aside>
 </section>
 
-<!-- 10 Things to try before the lab -->
-<section class="slide slide--dark" data-chrome="dark">
+<!-- 9 Where the lab runs: Claude Code, never chat -->
+<section class="slide slide--light" data-chrome="light">
   <div class="head">
-    <p class="eyebrow">The practical part · Things to try</p>
-    <h2>With those tools, here's what to try before the lab:</h2>
+    <p class="eyebrow">The practical part · Where the lab runs</p>
+    <h2>The lab runs in Claude Code. <span class="hl">Chat can't do it.</span></h2>
   </div>
   <div class="body">
-    <div class="cols cols-32">
-      <ol data-bar>
-        <li>Log in to your ServiceNow instance as an admin, open a list (such as the HR cases), and impersonate a user.</li>
-        <li>Open a terminal. Paste a command into it, run it, and read what it prints.</li>
-        <li>Start Claude Code and send it a message. Answer it when it asks permission to run a command.</li>
-        <li>Learn what a repo, a commit and a pull request are. Click Show words to read what each one means.</li>
-      </ol>
-      <div class="col">
-        <div class="card card--accent">
-          <p class="k">New to any of these?</p>
-          <p data-quote="MODULE-0">That's normal. Most people are new to at least one.</p>
-          <p>The pre-work walks us through each one, step by step. <span data-quote="MODULE-0">You don't need to write code, know git's commands or have used the ServiceNow SDK.</span></p>
-        </div>
-        <div class="card">
-          <p class="k">Help before the day</p>
-          <ul>
-            <li><strong>The bench clinic:</strong> a 30-minute drop-in session, a few days before the lab.</li>
-            <li><strong>An instructor:</strong> a private message, at any time.</li>
-            <li><strong>The guide:</strong> set <strong>Detail level</strong> to <strong>Explain more</strong>, and it explains each step.</li>
-            <li><strong>A company laptop that blocks installs?</strong> Tell an instructor now. It's the one thing that takes days to fix.</li>
-          </ul>
-        </div>
+    <div class="cols cols-3 stretch">
+      <div class="card card--accent">
+        <p class="k">Terminal · Recommended</p>
+        <p>Claude Code in a terminal window. It works in your project folder, where it can read files and run commands.</p>
+        <p class="small">The guide is written for this one.</p>
+      </div>
+      <div class="card">
+        <p class="k">Desktop app, Code tab · Also works</p>
+        <p>The same Claude Code, in the Claude desktop app. It works in your project folder too.</p>
+        <p class="small">The guide shows the Code tab's own steps where they are different. Some steps still need a terminal, and the guide says which.</p>
+      </div>
+      <div class="card">
+        <p class="k">Chat · Not for the lab</p>
+        <p>Chat can't see your project folder. It can't read files, change files or run commands. The lab needs all three.</p>
+        <p class="small">This is true for claude.ai and for the desktop app's Chat tab.</p>
       </div>
     </div>
+    <p>In the guide, <strong>Setup</strong> asks which one you use. Then the guide shows the steps for it.</p>
   </div>
-  <aside class="speaker">This slide goes with the last one: it's what we do with those tools. It's the bar for the day, and it's a low one on purpose. Nobody needs to write code, or know git's commands. Items 2 and 3 are the ones to try before the pre-work. The closing slide lists four ways to practise them this week. Any item still a "not yet"? That's what the week is for: the bench clinic, and a private message to an instructor. Nobody else needs to know. Unsure how much help to ask of the guide? Start at Explain more, as we saw in the tour. Nobody needs to know who switched.</aside>
+  <aside class="speaker">The poll is already open. Show the results and read out the range, never names: "Some of us use a terminal every day, some never have. Both are fine here." The method is new to every one of us, senior people included. Each presenter names one thing in the lab that they had to look up. Then where the lab runs. It runs in Claude Code, and there are two ways to get it: in a terminal, which the guide is written for, or in the desktop app's Code tab. Say this plainly: the lab can't be done in chat. Chat can't read or change files on a computer, and the lab reads and writes files from the first module to the last. Many people think the desktop app's chat is Claude Code: it isn't, but its Code tab is. Ask nobody to say which one they use. The Code tab is fine for the lab: choose it in the guide's Setup, and the guide shows the Code tab's own steps where they are different. Some steps still need a terminal, such as installing the kit and every password step, and the guide says which. The Code-tab steps follow Anthropic's documentation; anyone who sees a screen that doesn't match tells us.</aside>
 </section>
 
-<!-- 11 The rules, as headlines -->
+<!-- 10 The terminal: two windows, and the keys for anyone new to it -->
+<section class="slide slide--dark" data-chrome="dark">
+  <div class="head">
+    <p class="eyebrow">The practical part · The terminal</p>
+    <h2>Two terminal windows: one for Claude Code, one for you</h2>
+  </div>
+  <div class="body">
+    <div class="cols cols-2 stretch">
+      <div class="card card--accent">
+        <p class="k">Why two windows</p>
+        <p>Everything you type in Claude's window goes to Claude.</p>
+        <p>Your own window is for passwords, and for the checks you run yourself. Those stay separate from Claude.</p>
+      </div>
+      <div class="card">
+        <p class="k">On Windows</p>
+        <p>The guide's Windows steps are still in test. You use WSL or Git Bash.</p>
+        <p>Speak to an instructor before you start the pre-work.</p>
+      </div>
+    </div>
+    <p class="k">New to a terminal? Three things to know, on a Mac</p>
+    <table class="keys">
+      <thead><tr><th></th><th>What to press</th></tr></thead>
+      <tbody>
+        <tr><td>Open a terminal</td><td>Press <kbd>Cmd+Space</kbd>. Type <code>Terminal</code>. Press <kbd>Enter</kbd>.</td></tr>
+        <tr><td>Paste a command</td><td>Press <kbd>Cmd+V</kbd>.</td></tr>
+        <tr><td>Open a second window</td><td>Press <kbd>Cmd+N</kbd>.</td></tr>
+      </tbody>
+    </table>
+    <p class="small">The pre-work shows these steps again, for your computer.</p>
+  </div>
+  <aside class="speaker">The last slide said the terminal is the recommended way to run the lab. Let the poll set the speed here. If most of the room uses a terminal every day, make the one point that is special to this lab, two windows and why, and continue. If not, show the table too, without hurry: a lot of ServiceNow work never needs a terminal, so nobody is behind. A terminal is a window where we type a command and the computer prints an answer. The line where we type is the prompt. We can't click to move the cursor in it; the arrow keys move it. Why two windows: while Claude runs, its window belongs to Claude, and everything typed there goes to Claude. Your own window is where passwords go, and where you run a check yourself. That's the evidence habit: you can run it again, and read what it printed. On Windows, say plainly that the steps are still in test, and that the guide gives them for WSL or Git Bash: anyone on Windows speaks to an instructor before the pre-work. Before the next slide but one, start the three-question anonymous poll on permission requests, so people answer before they see the answers.</aside>
+</section>
+
+<!-- 11 The rules, each with its reason in a few words -->
 <section class="slide slide--dark" data-chrome="dark">
   <div class="head">
     <p class="eyebrow">The practical part · Lab rules</p>
-    <h2>Seven rules. <span class="hl">Four are the habits. Three keep us safe.</span></h2>
+    <h2>Seven lab rules, <span class="hl">and why each one exists</span></h2>
   </div>
   <div class="body">
     <div class="cols cols-32">
@@ -544,128 +532,60 @@ aside.speaker{display:none}
       </ol>
       <div class="col">
         <div class="card card--accent">
-          <p class="k">Four are the habits, as rules</p>
-          <ul>
-            <li><strong>Rule 1:</strong> a check only counts if Claude can't see it coming.</li>
-            <li><strong>Rule 4:</strong> a person decides at each milestone.</li>
-            <li><strong>Rule 6:</strong> evidence, not someone's word.</li>
-            <li><strong>Rule 7:</strong> an AI's answer is a draft. We keep the one we got, and check it.</li>
-          </ul>
-        </div>
-        <div class="card">
-          <p class="k">Three keep us safe</p>
-          <ul>
-            <li><strong>Rules 2 and 3:</strong> passwords go in our own terminal or browser, never to Claude.</li>
-            <li><strong>Rule 5:</strong> the lab never touches real people's records.</li>
-          </ul>
+          <p class="k">Why</p>
+          <ol>
+            <li>If Claude can see the checks, the checks stop being real.</li>
+            <li>Everything you type into Claude stays in its history.</li>
+            <li>Your own window keeps passwords away from Claude.</li>
+            <li>An install changes a live system. A person decides.</li>
+            <li>On production, the agent moves real people's cases.</li>
+            <li>The output is evidence. A summary is a guess.</li>
+            <li>To ask again hides the mistakes the lab is built to find.</li>
+          </ol>
         </div>
         <p class="small">The README gives each rule's reason in full, under <strong>Lab rules</strong>.</p>
       </div>
     </div>
   </div>
-  <aside class="speaker">Seven rules for the day. Four of them are the habits from the first half, written as rules, so their reasons are already familiar: don't read them all out. The other three keep passwords and real records safe. If people keep one rule, it's the first: the checks only work if Claude can't see them. Rule 2 is about history: anything typed into Claude stays in the conversation, so passwords go only into our own terminal or browser. Rule 6 is the evidence habit: when Claude runs a command, the line starting ⏺ is the command, and the lines starting ⎿ are what it printed. Rule 7: if a step really went wrong, don't re-run it; ask an instructor for a checkpoint. The README gives every rule its reason: a rule people understand is one they keep under time pressure.</aside>
+  <aside class="speaker">Seven rules for lab day. Don't read them all out: the reasons are on the right, one line each, and the README has them in full. If people keep one rule, it's the first: the checks only work if Claude can't see them. Rule 2 is about history: everything typed into Claude stays in the conversation, so passwords go only into your own terminal window or your browser. Rule 6 is the evidence habit: when Claude runs a command, the line that starts with ⏺ is the command, and the lines that start with ⎿ are what it printed. Rule 7: if a step really went wrong, don't run it again; ask an instructor for a checkpoint. A rule that people understand is a rule they keep when time is short.</aside>
 </section>
 
-<!-- 12 The practical part: the poll, and where the lab runs: Claude Code, never chat -->
+<!-- 12 Permission requests: the anonymous poll -->
 <section class="slide slide--light" data-chrome="light">
   <div class="head">
-    <p class="eyebrow">The practical part · Where the lab runs</p>
-    <h2>The lab runs in Claude Code. <span class="hl">Chat can't do it.</span></h2>
+    <p class="eyebrow">The practical part · Claude's permission requests · Anonymous poll</p>
+    <h2>When Claude asks permission: read the command, then answer</h2>
   </div>
   <div class="body">
-    <div class="cols cols-3 stretch">
-      <div class="card card--accent">
-        <p class="k">Terminal · Recommended</p>
-        <p>Claude Code in a terminal window. It works in our project folder, where it can read files and run commands.</p>
-        <p class="small">This is the main way to run the lab, and the one the guide is written for.</p>
-      </div>
-      <div class="card">
-        <p class="k">Desktop app, Code tab · Also works</p>
-        <p>The same Claude Code, inside the Claude desktop app. It works in our project folder too, in a window with buttons.</p>
-        <p class="small">The guide shows the Code tab's own steps where they differ. A few steps still need a terminal, and the guide says which.</p>
-      </div>
-      <div class="card">
-        <p class="k">Chat · Not for the lab</p>
-        <p>Chat can't see our project folder. It can't read or change files, or run commands, and the lab needs all three.</p>
-        <p class="small">This goes for claude.ai and for the desktop app's Chat tab. Chat is still handy on the side, for a quick question.</p>
-      </div>
-    </div>
-    <p class="say">Anonymous poll: how comfortable are you with a terminal? With Claude Code?</p>
-  </div>
-  <aside class="speaker">Now the tool that needs a closer look: Claude Code. First, where we're starting from. Launch the anonymous poll: two questions, each from "never used it" to "use it every day". Show the results and read out the spread, never names: "Some of us use a terminal every day, some never have. Both are fine here." The method is new to every one of us, seniors included. Each presenter names one thing in the lab they had to look up themselves. Then where the lab runs. It runs in Claude Code, and there are two ways to get it: in a terminal, which the guide is written for, or in the desktop app's Code tab. Say this plainly: the lab can't be done in chat. Chat can't read or change files on a computer, and the lab reads and writes files from the first module to the last. Many people think the desktop app's chat is Claude Code: it isn't, but its Code tab is. Ask nobody to say which one they use. The Code tab is fine for the lab: choose it in the guide's setup, and the guide shows the Code tab's own steps where they differ. A few steps still need a terminal, such as installing the kit and every password step, and the guide says which. The Code-tab steps follow Anthropic's docs; anyone who sees a screen that doesn't match tells us. Chat stays useful on the side, for questions.</aside>
-</section>
-
-<!-- 13 The terminal: two windows, and the keys for anyone new to it -->
-<section class="slide slide--dark" data-chrome="dark">
-  <div class="head">
-    <p class="eyebrow">The practical part · The terminal</p>
-    <h2>Two terminal windows: one for Claude Code, one for us</h2>
-  </div>
-  <div class="body">
-    <div class="cols cols-2 stretch">
-      <div class="card">
-        <p class="k">Why two windows</p>
-        <p>We keep two terminal windows open: one for Claude Code, and one for our own commands.</p>
-        <p>Anything typed in Claude's window goes to Claude. Our own window keeps passwords, and the checks we run ourselves, separate.</p>
-      </div>
-      <div class="card">
-        <p class="k">On Windows</p>
-        <p>The Windows steps shown here, with Git Bash, are still being tested. For now the guide supports Windows by arrangement. Check with an instructor before starting the pre-work.</p>
-      </div>
-    </div>
-    <p class="k">New to a terminal? Three things to know</p>
-    <table class="keys">
-      <thead><tr><th></th><th>Mac · Terminal</th><th>Windows · Git Bash (being tested)</th></tr></thead>
+    <table class="perm" data-permissions>
+      <thead><tr><th style="width:46%">The request</th><th>Answer</th><th>Why</th></tr></thead>
       <tbody>
-        <tr><td>Open it</td><td><kbd>Cmd+Space</kbd>, type <code>Terminal</code>, press <kbd>Enter</kbd></td><td>Press the <kbd>Windows</kbd> key, type <code>Terminal</code>, press <kbd>Enter</kbd> (after setting Git Bash as Windows Terminal's default profile)</td></tr>
-        <tr><td>Paste a command</td><td><kbd>Cmd+V</kbd></td><td><kbd>Ctrl+V</kbd></td></tr>
-        <tr><td>Open a second one</td><td><kbd>Cmd+N</kbd>: a second window</td><td><kbd>Ctrl+Shift+T</kbd>: a new tab</td></tr>
+        <tr><td><code>now-sdk install</code>, <code>deploy</code>, <code>exec</code>, <code>execute</code>, <code>run</code>, <code>move</code> or <code>cicd</code>, in any form, or <code>npm run deploy</code></td><td>No</td><td>They change your instance, and you decide when (rule 4)</td></tr>
+        <tr><td>The grade asks to run <code>now-sdk install --auth lab-pdi</code> (near the end of the lab day and again after the workshop)</td><td>Yes, for that command only</td><td>The one install Claude runs, after asking</td></tr>
+        <tr><td>Anything else, or you're not sure</td><td>No, then ask Claude what it was for</td><td>A No costs a minute. You might not be able to undo a wrong Yes</td></tr>
       </tbody>
     </table>
-  </div>
-  <aside class="speaker">The last slide said the terminal is the main way to run the lab. Let the poll set the pace here. If most of the room uses a terminal every day, make the one point that's particular to this lab, two windows and why, and move on. If not, take the table too, without hurry: plenty of ServiceNow work never needs a terminal, so nobody should feel behind. There's no live demo at this point: one is at the back of the deck, for the end, if time allows. A terminal is a window where we type a command and the computer prints an answer. The line where we type is the prompt: it ends in % on a Mac and $ in Git Bash. We can't click to move the cursor in it; the arrow keys move it. On Windows the lab plans to use Git Bash, which comes with Git for Windows, opened in Windows Terminal. Ctrl+V to paste and Ctrl+Shift+T for a new tab are Windows Terminal's documented keys. Not yet tested on Windows for this lab: that Windows Terminal opens Git Bash once it's set as the default profile, the Windows install steps, and Claude Code's keys there. Say so plainly if anything on the Windows screen differs. Why two windows: while Claude runs, its window is Claude's, and anything typed there goes to Claude. Our own window is where passwords go, and where we run a check ourselves. That's the evidence habit: we can run it again, and read what it printed. Before moving on, launch the three-question anonymous poll from the next slide, so people answer before they see the answers.</aside>
-</section>
-
-<!-- 14 Permission requests: the anonymous quiz -->
-<section class="slide slide--light" data-chrome="light">
-  <div class="head">
-    <p class="eyebrow">Answering Claude's permission requests · Anonymous quiz</p>
-    <h2>A person decides: read the command, then answer</h2>
-  </div>
-  <div class="body">
-    <div class="cols cols-23">
-      <div class="col">
-        <div class="card">
-          <p class="k">Yes or No?</p>
-          <ol>
-            <li>During the build, Claude asks to install the app on our instance: <code>now-sdk install --auth lab-pdi</code>.</li>
-            <li>At the end of the day, the grade asks to run the same install.</li>
-            <li>Claude asks to run a command we don't recognise.</li>
-          </ol>
-        </div>
-        <p class="small" data-quote="README">In auto mode, a safety check decides whether Claude can run each command. It blocks risky commands and shows <code>Denied by auto mode classifier</code>, so Claude rarely needs to ask you.</p>
+    <div class="cols cols-2 stretch">
+      <div class="card">
+        <p class="k">Most of the time, Claude doesn't ask</p>
+        <p>The lab uses auto mode. A safety check decides if Claude can run each command, and it blocks risky commands.</p>
+        <p>If it blocks what the step told Claude to do, reply <code>yes,</code> and then the action. If it blocks something else, reply <code>no, stop</code>.</p>
       </div>
-      <div class="col">
-        <table class="perm" data-permissions>
-          <thead><tr><th>The request</th><th>Answer</th><th>Why</th></tr></thead>
-          <tbody>
-            <tr><td><code>now-sdk install</code>, <code>deploy</code>, <code>exec</code>, <code>execute</code>, <code>run</code>, <code>move</code> or <code>cicd</code>, in any form, or <code>npm run deploy</code></td><td>No</td><td>They change your instance, and you decide when (rule 4)</td></tr>
-            <tr><td>The grade asks to run <code>now-sdk install --auth lab-pdi</code> (near the end of the lab day and again after the workshop)</td><td>Yes, for that command only</td><td>The one install Claude runs, after asking</td></tr>
-            <tr><td>Anything else, or you're not sure</td><td>No, then ask Claude what it was for</td><td>A No costs a minute. You might not be able to undo a wrong Yes</td></tr>
-          </tbody>
-        </table>
+      <div class="card card--accent">
+        <p class="k">One answer to avoid</p>
         <p data-quote="README"><strong>Never choose "Yes, and don't ask again".</strong> Each time Claude asks, you get to check what it's about to do. That choice stops it asking for good.</p>
       </div>
     </div>
+    <p class="small"><code>lab-pdi</code> is your lab instance's short name. The README has the full table.</p>
   </div>
-  <aside class="speaker">This is the first habit in practice: a person decides. When Claude asks permission, we read the command before we answer. The poll is already running from the last slide. In its questions, lab-pdi is the short name for each person's lab instance, and the grade is the check at the end of the day. Show the spread, then the answers, and discuss the answers, never who gave them. One: No. We each install it ourselves, in our own terminal (rule 3). Two: Yes, for that command only. The grade's install is the one exception to the install row: it's the one install Claude runs, and it asks first. Three: No, then ask Claude what it was for. A No costs a minute. These are three rows of the README's table, "Answering Claude's permission requests": on the day, when Claude does ask, find the command there.</aside>
+  <aside class="speaker">This is the first habit in practice: a person decides. When Claude asks permission, we read the command before we answer. The poll is already open, with three questions, each Yes, No or Not sure. One: during the build, Claude asks to install the app on our instance, now-sdk install --auth lab-pdi. Two: near the end of lab day, the grade asks to run the same install. Three: Claude asks to run a command we don't know. lab-pdi is the short name of each person's lab instance, and the grade is the check near the end of lab day. Show the range of answers, then the table, and discuss the answers, never who gave them. One: No. Each of us installs the app, in our own terminal window. Two: Yes, for that command only. The grade's install is the one exception: it's the one install Claude runs, and it asks first. Three: No, then ask Claude what the command was for. A No costs a minute. Then auto mode, which the lab uses: a safety check decides for most commands, so Claude asks only now and then. When the safety check blocks something that the step asked for, the reply is yes and the action, for example "yes, push the branch". The README has the full table: on lab day, when Claude does ask, find the command there.</aside>
 </section>
 
-<!-- 15 The pre-work -->
+<!-- 13 The pre-work -->
 <section class="slide slide--light" data-chrome="light">
   <div class="head">
     <p class="eyebrow">The practical part · The pre-work</p>
-    <h2>The pre-work: about 2 hours, about a week before the lab</h2>
+    <h2>The pre-work: about 2 hours. <span class="hl">Start it this week.</span></h2>
   </div>
   <div class="body">
     <div class="cols cols-3">
@@ -682,74 +602,85 @@ aside.speaker{display:none}
       </div>
       <div class="col">
         <div class="card">
-          <p class="k">Each of us gets</p>
-          <p>An instance, with admin on it, from an instructor.</p>
+          <p class="k">You get</p>
+          <p>A lab instance from an instructor. You are an admin on it.</p>
         </div>
         <div class="card">
-          <p class="k">We each bring</p>
+          <p class="k">You bring</p>
           <ul>
-            <li data-quote="MODULE-0">A Claude plan that includes Claude Code</li>
+            <li><span data-quote="MODULE-0">A Claude plan that includes Claude Code</span>. The free plan doesn't.</li>
             <li data-quote="MODULE-0">A GitHub account</li>
+            <li>A computer that allows installs</li>
           </ul>
         </div>
         <div class="card card--accent">
-          <p class="k">We each send</p>
-          <p>A GitHub user name, to an instructor.</p>
+          <p class="k">You send an instructor</p>
+          <ul>
+            <li>Your GitHub user name: today.</li>
+            <li>"Done": about a week before the lab.</li>
+          </ul>
         </div>
       </div>
       <div class="card">
-        <p class="k">When we're done, we each have</p>
+        <p class="k">When you finish, you have</p>
         <ul>
-          <li>A lab instance, checked, with a test user to act as.</li>
+          <li>A lab instance, checked, with a test user.</li>
           <li>The tools, installed and signed in.</li>
           <li>A project folder, with an app that builds.</li>
           <li>That app, saved to a private repo on GitHub.</li>
           <li>Your company's inputs for the app, read.</li>
+          <li>A network test that passes.</li>
         </ul>
-        <p class="small">The pre-work ends with this list in full, under <strong>Results</strong>.</p>
       </div>
     </div>
+    <p><strong>Does your company laptop block installs?</strong> Tell an instructor today. That problem takes days to fix.</p>
   </div>
-  <aside class="speaker">Open the hosted guide and show where it starts: the README, then the pre-work. Walk the six parts in order, at a glance; don't do them now. Parts 1 to 3 set up the tools we met earlier: the instance, then the tools on each computer, then the kit. Parts 4 and 5 make the project folder and its repo. Part 6 is reading the inputs for the app. They come from your own company: the guide calls it the customer. Each of us gets an instance from an instructor. We each bring a Claude plan that includes Claude Code, and a GitHub account: the README's "What you need" has the details. We each send an instructor a GitHub user name, and accept the invite to the guide. The 🛟 boxes are normal, expected help. "Tell your instructor" is the right move, not a failure. When we're done, we check the "You now have" list at the end of the pre-work, at least two days before the workshop.</aside>
+  <aside class="speaker">Open the hosted guide and show where it starts: the README, then the pre-work. Show the six parts in order, quickly; don't do them now. Parts 1 to 3 set up the tools from the earlier slide: the instance, then the tools on each computer, then the kit. Parts 4 and 5 make the project folder and its repo. Part 6 is reading the inputs for the app. They come from your own company: the guide calls it the customer. Each person gets an instance from an instructor. Each person brings a Claude plan that includes Claude Code, a GitHub account, and a computer that lets them install software: the pre-work's "Things you need before the lab" has the details. Each person sends an instructor a GitHub user name, and accepts the invitation to the guide. The 🛟 boxes are normal, expected help. "Tell your instructor" is the right action, not a failure. At the end, check the "You now have" list on the last part of the pre-work, and run its network test on the network you'll use on lab day. Tell an instructor "Done" about a week before the lab.</aside>
 </section>
 
-<!-- 16 Questions, and this week -->
+<!-- 14 Questions, and before the lab -->
 <section class="slide slide--dark" data-chrome="dark">
   <div class="head">
-    <p class="eyebrow">Questions · Then this week</p>
-    <h2>Questions first. <span class="hl">Then try it this week.</span></h2>
+    <p class="eyebrow">Questions · Then before the lab</p>
+    <h2>Questions first. <span class="hl">Then three things before the lab.</span></h2>
   </div>
   <div class="body">
-    <div class="cols cols-2 stretch">
+    <div class="cols cols-3 stretch">
       <div class="card card--accent">
-        <p class="k">Try it this week: the lab in miniature</p>
-        <ol>
-          <li>Open a terminal and run <code>git --version</code>.</li>
-          <li>Open a second terminal window.</li>
-          <li>Start <code>claude</code> in an empty practice folder, and ask it to run <code>mkdir notes</code>.</li>
-          <li>Read the command it wants to run. Answer <strong>No</strong> once, then <strong>Yes</strong>.</li>
-          <li>Type <code>/exit</code>.</li>
-        </ol>
-        <p class="small">Try it once the pre-work has installed the tools, and before Pre-work step 5. After that step, Claude starts in auto mode and rarely asks: that's expected.</p>
+        <p class="k">1 · Do the pre-work</p>
+        <p>It takes about 2 hours. Start this week.</p>
+        <p data-quote="MODULE-0">You don't need to write code, know git's commands or have used the ServiceNow SDK.</p>
+        <p data-quote="MODULE-0">That's normal. Most people are new to at least one.</p>
       </div>
       <div class="card">
-        <p class="k">Ours to keep</p>
+        <p class="k">2 · Then try Claude Code</p>
+        <ol>
+          <li>Open a terminal.</li>
+          <li>Make an empty folder, and go into it.</li>
+          <li>Type <code>claude</code>.</li>
+          <li>Ask Claude to run <code>mkdir notes</code>.</li>
+          <li>Read the command, and what it printed.</li>
+          <li>Type <code>/exit</code>.</li>
+        </ol>
+        <p class="small">After the pre-work, Claude runs in auto mode. It usually doesn't ask first.</p>
+      </div>
+      <div class="card">
+        <p class="k">3 · Ask for help early</p>
         <ul>
-          <li>The guide: <span class="todo" data-todo>TO FILL: hosted guide link</span></li>
-          <li>This deck: <code>PRESESSION.html</code>, in the guide's folder. The slides after this one are for later: a live demo to follow along, each stage's modules, the labels and the words</li>
-          <li>The recording, with chapters: <span class="todo" data-todo>TO FILL: recording link</span></li>
-          <li>Questions this week: a private message to an instructor</li>
-          <li>Bench clinic, 30 minutes, drop in: <span class="todo" data-todo>TO FILL: bench clinic date and link</span></li>
-          <li>The pre-work done: about a week before the lab</li>
+          <li>An instructor: a private message, at any time</li>
+          <li>Daily stand-ups this week, for help with the pre-work: you should have an invite</li>
+          <li>The guide: sent to you after this pre-session</li>
+          <li>The recording of this session: sent to you after this pre-session</li>
+          <li>This deck: <code>PRESESSION.html</code>, in the guide's folder</li>
         </ul>
       </div>
     </div>
-    <p class="say">The speed of AI. The quality of a senior developer. See you on the day.</p>
+    <p class="say">The speed of AI. The quality of a senior developer. See you on lab day.</p>
   </div>
-  <aside class="speaker">Questions from the Teams chat first. The presenter who isn't answering reads them out. Then the open floor. Close with the help that stays open all week: the bench clinic, and a private message to an instructor. Everything here is also in the follow-up email, within the hour. Six slides follow this one. The first is a live demo: run it now if there's time, and skip it if there isn't. The other five are for reading later: each stage's modules, what each step's label means, and the first words we'll meet. Name them; don't present them. End where we began: the speed of AI, with the quality of a senior developer. Thank everyone, then stop the recording.</aside>
+  <aside class="speaker">Questions from the Teams chat first. The presenter who isn't answering reads them out. Then open questions. Then the three things to do before the lab. One: the pre-work, started this week. Two: after the pre-work, try Claude Code once in an empty folder, so lab day isn't the first time. With the lab's settings Claude runs in auto mode, so it usually runs a safe command such as mkdir without asking: that's correct. Three: ask for help early. Everyone should have an invite to the daily stand-ups this week, for help with the pre-work, and a private message to an instructor works at any time. The guide and the recording of this session are sent after this pre-session. Everything here is also in the follow-up email, within the hour. Six slides follow this one. The first is a live demo: run it now if there's time, and leave it out if there isn't. The other five are for reading later: each stage's modules, what each step's label means, and the first words in the guide. Name them; don't present them. End where we began: the speed of AI, with the quality of a senior developer. Thank everyone, then stop the recording.</aside>
 </section>
 
-<!-- 17 If time allows: a live demo, its running order and three things to notice -->
+<!-- 15 If time allows: a live demo, its running order and three things to notice -->
 <section class="slide slide--dark" data-chrome="dark">
   <div class="head">
     <p class="eyebrow">If time allows · A live demo</p>
@@ -760,21 +691,25 @@ aside.speaker{display:none}
       <div class="card">
         <p class="k">What we'll do, live</p>
         <ol>
-          <li>Open a terminal and run two commands: <code>git --version</code> works, and <code>node --version</code> fails, on purpose.</li>
+          <li>Open a terminal.</li>
+          <li>Run <code>git --version</code>. It works.</li>
+          <li>Run <code>node --version</code>. It fails, on purpose.</li>
           <li>Open a second terminal window.</li>
-          <li>Start <code>claude</code> in an empty <code>practice</code> folder, and ask it to run <code>mkdir notes</code>.</li>
+          <li>Start <code>claude</code> in an empty <code>practice</code> folder.</li>
+          <li>Ask Claude to run <code>mkdir notes</code>.</li>
           <li>Answer its permission request: <strong>No</strong> first, then <strong>Yes</strong>.</li>
-          <li>Read what it ran, and what came back. Then type <code>/exit</code> to close it.</li>
+          <li>Read the command, and what it printed.</li>
+          <li>Type <code>/exit</code>.</li>
         </ol>
       </div>
       <div class="col">
         <div class="card card--accent">
           <p class="k">Notice: Claude asks first</p>
-          <p>Before it runs a command, it shows us the command. Not sure? Answer No, and ask what it was for.</p>
+          <p>Before it runs a command, it shows the command. Not sure? Answer No, and ask what the command was for.</p>
         </div>
         <div class="card">
           <p class="k">Notice: the output is the evidence</p>
-          <p>The line that starts with ⏺ is the command. The lines that start with ⎿ are what it printed. We trust those, not the summary.</p>
+          <p>The line that starts with ⏺ is the command. The lines that start with ⎿ are what it printed. Trust those lines, not the summary.</p>
         </div>
         <div class="card">
           <p class="k">Notice: command not found</p>
@@ -783,10 +718,10 @@ aside.speaker{display:none}
       </div>
     </div>
   </div>
-  <aside class="speaker">Optional: run this only when the rest of the deck is done and there's time left. Nobody misses out if it's skipped, because the lab day is this, all day, and the closing slide gives the same steps to try alone. This slide is the running order for the demo, and the three things to notice in it. It's the lab in miniature: Claude asks, a person decides, and we read the evidence. Both presenters share screens, Mac and Windows, each in a throwaway practice folder (mkdir practice, then cd practice), on an account without the lab settings, so Claude asks the way it does out of the box. In step 1, before node --version, say: "I've set this machine up so the next command fails, to show what it looks like." When it fails, say in plain words: "command not found means this computer doesn't have that tool yet. It's nothing anyone did wrong. Pre-work step 3 installs it. If it still says this just after installing, the 🛟 box under that step says to open a new terminal window and check again." Show that box in the guide. At the prompt, read the command out loud. Choose No first and ask Claude what it was for: not sure? No, then ask. Then ask again, and choose Yes. Point at the line starting with ⏺, the command, and the lines under it starting with ⎿, its output: that's what we trust, not Claude's summary. On the Windows screen, say which steps looked different. The Windows path is still being tested, so say so if anything differs from the slide.</aside>
+  <aside class="speaker">Optional: run this only when the rest of the deck is done and there's time. Nobody loses anything if it's left out, because lab day is this, all day, and the closing slide gives steps to try alone. This slide is the running order for the demo, and the three things to notice in it. It's the lab at a small size: Claude asks, a person decides, and we read the evidence. Both presenters share screens, Mac and Windows, each in a practice folder that can be deleted (mkdir practice, then cd practice), on an account without the lab's settings, so Claude asks the way it does when first installed. Before node --version, say: "I've set this computer up so the next command fails, to show what that looks like." When it fails, say in plain words: "command not found means this computer doesn't have that tool yet. Nobody did anything wrong. Pre-work step 3 installs it. If it still says this just after the install, the 🛟 box under that step says to open a new terminal window and check again." Show that box in the guide. At the permission request, read the command out loud. Choose No first and ask Claude what it was for. Then ask again, and choose Yes. Point at the line that starts with ⏺, the command, and the lines under it that start with ⎿, its output: we trust those, not Claude's summary. On the Windows screen, say which steps looked different: the Windows path is still in test.</aside>
 </section>
 
-<!-- 18 Handout: how: stage 1, Consult -->
+<!-- 16 Handout: how: stage 1, Consult -->
 <section class="slide slide--light" data-chrome="light">
   <div class="head">
     <p class="eyebrow">Handout · How · Stage 1, Consult</p>
@@ -802,10 +737,10 @@ aside.speaker{display:none}
     </table>
     <p class="small">These are the guide's own words. On the day, each module opens with these three lines, in its <strong>Why are we doing this?</strong> box.</p>
   </div>
-  <aside class="speaker">A handout slide. Slide 6 shows this detail in a panel when a stage is clicked. Now the how: each module, why it's there, and under its name, the habit it puts to work. Every module opens with the same three lines: what happens in real work, why it matters, and the mindset to bring. These are the guide's own words. Stage 1 is two modules, and nothing is built in either. In Module 1 we review a draft PRD, the product requirements document, against what was asked for. In Module 2 we get an architect's advice on how to build each request, and we question it. In both, our job is to check, not to write. Read the mindset column out: it's the one people skip.</aside>
+  <aside class="speaker">A handout slide. Slide 5 shows this detail in a panel when a stage is clicked. Now the how: each module, why it's there, and under its name, the habit it puts to work. Every module opens with the same three lines: what happens in real work, why it matters, and the mindset to bring. These are the guide's own words. Stage 1 is two modules, and nothing is built in either. In Module 1 we review a draft PRD, the product requirements document, against what was asked for. In Module 2 we get an architect's advice on how to build each request, and we question it. In both, our job is to check, not to write. Read the mindset column out: it's the one people skip.</aside>
 </section>
 
-<!-- 19 Handout: how: stage 2, Design -->
+<!-- 17 Handout: how: stage 2, Design -->
 <section class="slide slide--light" data-chrome="light">
   <div class="head">
     <p class="eyebrow">Handout · How · Stage 2, Design</p>
@@ -821,10 +756,10 @@ aside.speaker{display:none}
       </tbody>
     </table>
   </div>
-  <aside class="speaker">A handout slide. Slide 6 shows this detail in a panel when a stage is clicked. Stage 2 is the longest part of the morning: three modules, and still no code. Module 3 checks Claude's facts about the platform on our own instances. Module 4 questions the design until a person agrees it. Module 5 turns the agreed design into small stories on GitHub. If the morning feels slow on the day, this slide is why: a mistake found here costs a sentence.</aside>
+  <aside class="speaker">A handout slide. Slide 5 shows this detail in a panel when a stage is clicked. Stage 2 is the longest part of the morning: three modules, and still no code. Module 3 checks Claude's facts about the platform on our own instances. Module 4 questions the design until a person agrees it. Module 5 turns the agreed design into small stories on GitHub. If the morning feels slow on the day, this slide is why: a mistake found here costs a sentence.</aside>
 </section>
 
-<!-- 20 Handout: how: stages 3 and 4, Build and quality review -->
+<!-- 18 Handout: how: stages 3 and 4, Build and quality review -->
 <section class="slide slide--light" data-chrome="light">
   <div class="head">
     <p class="eyebrow">Handout · How · Stages 3 and 4, Build and quality review</p>
@@ -840,10 +775,10 @@ aside.speaker{display:none}
       </tbody>
     </table>
   </div>
-  <aside class="speaker">A handout slide. Slide 6 shows this detail in a panel when a stage is clicked. Now the build. Module 6 builds every story the same way, tests first. We each build one story by hand, Claude builds more over lunch, and then we try the app live on our own instances. In Module 7, a grade that has never met us judges the result. In Module 8 we count what the process caught, from the file, not from memory. That count is the honest answer to this session's first slide.</aside>
+  <aside class="speaker">A handout slide. Slide 5 shows this detail in a panel when a stage is clicked. Now the build. Module 6 builds every story the same way, tests first. We each build one story by hand, Claude builds more over lunch, and then we try the app live on our own instances. In Module 7, a grade that has never met us judges the result. In Module 8 we count what the process caught, from the file, not from memory. That count is the honest answer to this session's first slide.</aside>
 </section>
 
-<!-- 21 Handout: what each step's label means -->
+<!-- 19 Handout: what each step's label means -->
 <section class="slide slide--light" data-chrome="light">
   <div class="head">
     <p class="eyebrow">Handout · What each step's label means</p>
@@ -879,7 +814,7 @@ aside.speaker{display:none}
   <aside class="speaker">A handout slide: name it, don't present it. We saw the labels in the guide. Read the label before acting. A 🤖 box goes into Claude, with go typed after it. A ⌨️ box never goes into Claude: it goes into our own terminal. The ⏺ and ⎿ lines are what Claude Code shows when it runs a command. Some checks have a closed 🛟 box under them. That's normal, expected help, for the moment something looks different.</aside>
 </section>
 
-<!-- 22 Handout: the first words we'll meet -->
+<!-- 20 Handout: the first words we'll meet -->
 <section class="slide slide--light" data-chrome="light">
   <div class="head">
     <p class="eyebrow">Handout · Words we'll meet</p>
