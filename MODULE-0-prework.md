@@ -508,17 +508,16 @@ skip to **Then, set up Git Bash**.
 
    </details>
 
-3. Click **Next** on the Information screen, then **Next** until you reach
-   the screen called "Choosing the default editor used by Git".
-4. Change the dropdown to "Use Visual Studio Code as Git's default editor."
+3. Click **Next** on the Information screen, then on the Select Components
+   screen, check "Add a Git Bash Profile to Windows Terminal."
+4. Keep every other default, then click **Next** until you reach the screen
+   called "Choosing the default editor used by Git".
+5. Change the dropdown to "Use Visual Studio Code as Git's default editor."
 
    ![The installer's "Choosing the default editor used by Git" screen, with its dropdown open. The list holds Vim, Notepad++, Visual Studio Code, Visual Studio Code Insiders, Sublime Text, Atom, VSCodium and Notepad. A red arrow points at "Use Visual Studio Code as Git's default editor", which is highlighted as the choice to make.](images/git-win-editor.png)
 
-5. On the Select Components screen, check "Add a Git Bash Profile to
-   Windows Terminal." If you passed it before the editor screen, click
-   **Back** to it.
-6. Keep every other default. Click **Next** on each screen that's left,
-   then **Install**, then **Finish**.
+6. Click **Next** on each screen that's left, then **Install**, then
+   **Finish**.
 7. On your computer, press the **Windows** key and search for `Terminal`,
    then press **Enter**. This is Windows Terminal, not Claude Code. A window
    opens, and you'll type every ⌨️ command in this guide into it.
