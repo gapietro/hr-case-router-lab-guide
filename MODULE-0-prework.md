@@ -870,8 +870,38 @@ line again.
 
 <details><summary>🛟 npm says "certificate", "fetch failed" or times out</summary>
 
-Your company's network is blocking the download, through a proxy or a
-firewall that inspects web traffic. Your instructor has a fix for it.
+Your company's network may block npm's public server. Many companies have
+npm download through their own npm server instead. Your instructor sends
+you its address with your lab instance. It starts with `https://`.
+
+1. In ⌨️ **Terminal**, type this line, then replace `COMPANY-NPM-ADDRESS`
+   with that address before you press **Enter**:
+
+   ```
+   npm config set registry COMPANY-NPM-ADDRESS
+   ```
+
+   <details data-detail="extra" data-topic="terminal"><summary>ℹ️ What each line does</summary>
+
+   1. `npm config set registry …`: Tells `npm` to download from your
+      company's npm server. It saves this in a file in your home folder,
+      `.npmrc`, so every later `npm install` uses it too.
+
+   </details>
+
+2. Check it: run `npm config get registry`.
+
+   ✅ It prints your company's address, not
+   `https://registry.npmjs.org/`.
+
+3. Run the `npm install -g @servicenow/sdk` line again.
+
+If you typed a wrong address, run `npm config delete registry`, then
+step 1 again.
+
+If it still fails, your company's network is blocking the download, through
+a proxy or a firewall that inspects web traffic. Your instructor has a fix
+for it.
 
 ⛔ **Stop here until your instructor has helped.** Send your instructor
 this message.
@@ -890,7 +920,29 @@ Meanwhile, you can install the other tools.
 
 Your company's npm server won't install a version released in the last
 week, and the newest SDK is newer than that. Ask for the newest one from
-before then. In ⌨️ **Terminal**, run the line again with `--before` and a
+before then.
+
+This works only through your company's npm server. First, in ⌨️
+**Terminal**, run `npm config get registry`. If it prints
+`https://registry.npmjs.org/`, set your company's npm address first. Your
+instructor sends it to you with your lab instance.
+
+In ⌨️ **Terminal**, type this line, then replace `COMPANY-NPM-ADDRESS`
+with that address before you press **Enter**:
+
+```
+npm config set registry COMPANY-NPM-ADDRESS
+```
+
+<details data-detail="extra" data-topic="terminal"><summary>ℹ️ What each line does</summary>
+
+1. `npm config set registry …`: Tells `npm` to download from your
+   company's npm server. It saves this in `.npmrc` in your home folder, so
+   every later `npm install` uses it too.
+
+</details>
+
+Then, in ⌨️ **Terminal**, run the install line again with `--before` and a
 date at least 8 days before today, written as year-month-day:
 
 ```
