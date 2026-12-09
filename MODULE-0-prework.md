@@ -38,9 +38,10 @@ or its speed, open **Setup**.
   people work in.
 - **A computer you can install software on.** <span data-show="os:mac">**On
   a Mac,** you need macOS 13 or later.</span> <span data-show="os:win">**On
-  Windows,** check with your instructor first: we're still testing the
-  Windows steps. You'll use WSL, which runs Linux inside Windows, or Git
-  Bash, a Linux-style terminal.</span> A Linux computer works too. If your
+  Windows,** you need local administrator rights, or Git for Windows
+  already installed by your company's IT. Every terminal step runs in Git
+  Bash, which comes with it, and the other tools won't work for the lab
+  without it.</span> A Linux computer works too. If your
   company laptop blocks installs, tell your instructor two weeks before the
   lab.
 - **A Claude plan that includes Claude Code.** A Max, Team or Enterprise
@@ -431,8 +432,53 @@ into it.
 
 <div data-show="os:win">
 
-**On Windows:** First, set up Git Bash. It's the terminal every ⌨️ step
-uses.
+**On Windows:** Git Bash comes first. Every other tool in this step runs in
+it, so check that you can install it before you install anything else.
+
+<div data-ask="m0-win-admin" data-gate data-options="yes|no" data-labels="Yes, I can install it|No, I can't">
+
+**Do you have local administrator rights on this computer, or has your company's IT already installed Git for Windows?**
+
+</div>
+
+<div data-show="choice.m0-win-admin:no">
+
+**Check your company's options first.** Many companies offer Git in an
+internal software center, such as Software Center or Company Portal, or
+have a way to request admin rights. If you get it that way, change your
+answer to **Yes, I can install it**.
+
+**Don't install the other tools in Command Prompt or PowerShell instead.**
+Without Git Bash they won't work for the lab, and the errors are harder to
+fix later.
+
+⛔ **Stop here until you can install Git for Windows.** Send your
+instructor this message.
+
+```
+Lab: I can't install Git for Windows (Git Bash) on my computer. I don't have administrator rights.
+```
+
+[Email it](mailto:?subject=Lab%3A%20I%20can%27t%20install%20Git%20for%20Windows&body=Lab%3A%20I%20can%27t%20install%20Git%20for%20Windows%20%28Git%20Bash%29%20on%20my%20computer.%20I%20don%27t%20have%20administrator%20rights.) Type their address in the To field.
+
+Meanwhile, you can read ahead.
+
+</div>
+
+First, install VS Code. Git's installer can choose VS Code
+as its editor only once VS Code is installed. If you already have VS Code,
+skip to **Then, set up Git Bash**.
+
+1. 🌐 **Browser:** open
+   [code.visualstudio.com/download](https://code.visualstudio.com/download).
+2. Click **Download for Windows**. Its file name starts with
+   `VSCodeUserSetup`. This User Installer needs no administrator rights.
+3. Open the file from your Downloads folder.
+4. Accept the agreement. Click **Next** on each screen, keeping every
+   default.
+5. Click **Install**, then **Finish**. VS Code's window opens.
+
+**Then, set up Git Bash.** It's the terminal every ⌨️ step uses.
 
 1. 🌐 **Browser:** open <https://git-scm.com/downloads/win>. Click
    "Click here to download" or "Git for Windows/x64 Setup", then open the
@@ -462,16 +508,17 @@ uses.
 
    </details>
 
-3. Click **Next** on the Information screen, then on the Select Components
-   screen, check "Add a Git Bash Profile to Windows Terminal."
-4. Keep every other default, then click **Next** until you reach the screen
-   called "Choosing the default editor used by Git".
-5. Change the dropdown to "Use Visual Studio Code as Git's default editor."
+3. Click **Next** on the Information screen, then **Next** until you reach
+   the screen called "Choosing the default editor used by Git".
+4. Change the dropdown to "Use Visual Studio Code as Git's default editor."
 
    ![The installer's "Choosing the default editor used by Git" screen, with its dropdown open. The list holds Vim, Notepad++, Visual Studio Code, Visual Studio Code Insiders, Sublime Text, Atom, VSCodium and Notepad. A red arrow points at "Use Visual Studio Code as Git's default editor", which is highlighted as the choice to make.](images/git-win-editor.png)
 
-6. Click **Next** on each screen that's left, then **Install**, then
-   **Finish**.
+5. On the Select Components screen, check "Add a Git Bash Profile to
+   Windows Terminal." If you passed it before the editor screen, click
+   **Back** to it.
+6. Keep every other default. Click **Next** on each screen that's left,
+   then **Install**, then **Finish**.
 7. On your computer, press the **Windows** key and search for `Terminal`,
    then press **Enter**. This is Windows Terminal, not Claude Code. A window
    opens, and you'll type every ⌨️ command in this guide into it.
@@ -840,6 +887,27 @@ Meanwhile, you can install the other tools.
 
 </details>
 
+<details><summary>🛟 npm says 403 Forbidden, or "forbidden by your security policy"</summary>
+
+Your company's npm server won't install a version released in the last
+week, and the newest SDK is newer than that. Ask for the newest one from
+before then. In ⌨️ **Terminal**, run the line again with `--before` and a
+date at least 8 days before today, written as year-month-day:
+
+```
+npm install -g @servicenow/sdk --before=2026-12-01
+```
+
+<details data-detail="extra" data-topic="terminal"><summary>ℹ️ What each line does</summary>
+
+1. `npm install -g @servicenow/sdk --before=2026-12-01`: Installs the
+   newest SDK released before that date. Change the date to one at least
+   8 days before today. Any SDK from `4.8.0` on works for the lab.
+
+</details>
+
+</details>
+
 **Check it again:** run `now-sdk --version`.
 
 ✅ It prints `4.8.0` or later, such as `4.13.6`.
@@ -1017,17 +1085,8 @@ Meanwhile, you can install the other tools.
 
 <div data-show="os:win">
 
-**On Windows:** the User Installer needs no administrator rights.
-
-1. 🌐 **Browser:** open
-   [code.visualstudio.com/download](https://code.visualstudio.com/download).
-2. Click **Download for Windows**. Its file name starts with
-   `VSCodeUserSetup`.
-3. Open the file from your Downloads folder.
-4. Accept the agreement. Click **Next** on each screen, keeping every
-   default.
-5. Click **Install**, then **Finish**. VS Code's window opens.
-6. Close all your terminal windows.
+**On Windows:** install it with the steps at the top of this step, before
+Git Bash. Then close all your terminal windows.
 
 </div>
 
