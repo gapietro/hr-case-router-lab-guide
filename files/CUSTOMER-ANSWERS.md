@@ -1,9 +1,5 @@
 # The customer's answers
 
-*DRAFT, proposed by ServiceNow AI Foundry. The customer's HRSD product manager
-confirms or changes each answer before the lab; until then, the instructor
-plays the customer. Remove this note once they have.*
-
 From the customer's HRSD product manager, after reviewing your PRD.
 
 | You raised | The customer's answer |
@@ -35,4 +31,4 @@ From the customer's HRSD product manager, after reviewing your PRD.
 
 | Name | Role | Date | Signature |
 |---|---|---|---|
-| The customer's HRSD product manager | HRSD product manager | The day you apply these answers | Pending the product manager's confirmation |
+| The customer's HRSD product manager | HRSD product manager | The day you apply these answers | Confirmed by email, 2026-12-14 |
