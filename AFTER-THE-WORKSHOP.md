@@ -193,7 +193,7 @@ Then ⌨️ **Terminal**, in your window, the terminal you keep for ⌨️ steps
   tab:** the terminal app you use for ⌨️ steps, never the Code tab's own
   terminal pane.</span>
 - **`<SCOPE>`:** your app's scope, the `scope` line in
-  `app/now.config.json`, such as `x_123456_hcr_ga`.
+  `app/now.config.json`, such as `x_snc_hcr_ga42`.
 - **Fresh session:** <span data-show="surface:terminal">**In the
   terminal:** in the Claude window, type `/exit`, then ⌨️
   `cd ~/projects/hr-case-router/app && claude`.</span>

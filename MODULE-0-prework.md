@@ -480,6 +480,9 @@ skip to **Then, set up Git Bash**.
 
 **Then, set up Git Bash.** It's the terminal every ⌨️ step uses.
 
+Already have Git for Windows? Skip to step 7, and still do steps 7 to 11 and
+the check after them. If Git Bash isn't in step 9's list, use its 🛟.
+
 1. 🌐 **Browser:** open <https://git-scm.com/downloads/win>. Click
    "Click here to download" or "Git for Windows/x64 Setup", then open the
    file from your Downloads folder.
@@ -533,6 +536,17 @@ skip to **Then, set up Git Bash**.
    - If you have no Windows Terminal at all, which can happen on Windows
      10, install it from the Microsoft Store first.
 
+   Can't run the installer? Add the profile by hand:
+
+   - In **Settings**, click **+ Add a new profile**, then
+     **New empty profile**.
+   - Set **Name** to `Git Bash`.
+   - Set **Command line** to `"C:\Program Files\Git\bin\bash.exe" -i -l`.
+     If that file isn't there, use `bash.exe` in
+     `%LOCALAPPDATA%\Programs\Git\bin` instead.
+   - Set **Starting directory** to `%USERPROFILE%`.
+   - Click **Save**, then set it as the **Default profile** in **Startup**.
+
    </details>
 
 10. Click the **X** in the top right corner. If it asks, confirm
@@ -540,6 +554,36 @@ skip to **Then, set up Git Bash**.
 11. Reopen the Windows Terminal the same way as before: press the
     **Windows** key, type `Terminal`, and press **Enter**. This time it
     opens in Git Bash, and its prompt ends in `$`.
+
+⌨️ **Terminal:** check that this window is Git Bash, and that its home
+folder is your Windows one:
+
+```
+uname -s
+[ "$HOME" = "$(cygpath -u "$USERPROFILE")" ] && echo "home ok" || echo "home differs: $HOME"
+```
+
+<details data-detail="extra" data-topic="terminal"><summary>ℹ️ What each line does</summary>
+
+1. `uname -s`: Prints the kind of system this window runs. Git Bash says
+   `MINGW64`, followed by a version.
+2. `[ "$HOME" = … ] && echo … || echo …`: Compares Git Bash's home folder,
+   which `~` means in every ⌨️ step, with your Windows one, which the Claude
+   desktop app uses. It prints `home ok` when they're the same folder.
+
+</details>
+
+✅ The first line starts with `MINGW64`, and the second says `home ok`.
+
+<details><summary>🛟 It doesn't say MINGW64 and home ok</summary>
+
+- If `uname` isn't found, or the first line doesn't start with `MINGW64`,
+  this window isn't Git Bash. Do items 8 to 11 again.
+- If it says `home differs`, your company gives Git Bash a home folder of
+  its own, so the guide's `~/projects` folders would land somewhere else
+  than you expect. Tell your instructor before you go on.
+
+</details>
 
 </div>
 
@@ -1667,17 +1711,21 @@ see `dev123456`, paste your address under **Your values**, in **Setup**,
 first:
 
 ```
-now-sdk auth --add https://dev123456.service-now.com --type basic --alias lab-pdi
+h='dev123456'
+if [ "$h" = "dev""123456" ]; then echo "STOP: nothing saved. dev""123456 is the guide's example, not your instance. Paste your instance address under Setup > Your values, then copy these lines again."; else now-sdk auth --add "https://$h.service-now.com" --type basic --alias lab-pdi; fi
 now-sdk auth --list
 ```
 
 <details data-detail="extra" data-topic="terminal"><summary>ℹ️ What each line does</summary>
 
-1. `now-sdk auth --add … --type basic --alias lab-pdi`: Saves a sign-in to
-   your instance on your computer, under the name `lab-pdi`. Every
-   `now-sdk` command in the lab uses that name. `basic` means it signs in
-   with a user name and password, which it asks you for.
-2. `now-sdk auth --list`: Lists the sign-ins the SDK has saved, so you can
+1. `h='…'`: Keeps your instance's name as `h`, for the next line.
+2. `if [ "$h" = … ]; then echo "STOP: …"; else now-sdk auth --add … --alias lab-pdi; fi`:
+   If `h` is still the guide's example name, it saves nothing and prints
+   STOP. Otherwise it saves a sign-in to your instance on your computer,
+   under the name `lab-pdi`. Every `now-sdk` command in the lab uses that
+   name. `basic` means it signs in with a user name and password, which it
+   asks you for.
+3. `now-sdk auth --list`: Lists the sign-ins the SDK has saved, so you can
    check that `lab-pdi` is there with your instance's address and user name.
 
 </details>
@@ -1690,6 +1738,16 @@ shows while you type it.
 - `[lab-pdi]`;
 - `host =` with your instance's address;
 - `username = admin`.
+
+✅ No line says STOP.
+
+<details><summary>🛟 It says STOP instead of asking for a user name</summary>
+
+The guide doesn't have your instance yet, so the SDK would sign in to the
+wrong address. Paste your address under **Your values**, in **Setup**. Then
+copy the lines above again, and run them.
+
+</details>
 
 <details><summary>🛟 It prints a line starting [now-sdk] ERROR:</summary>
 
@@ -1985,15 +2043,21 @@ apps.
    - In the **Name** column's search box, type
      `glide.appcreator.company.code` and press **Enter**.
 
-   Its **Value** is your vendor prefix, such as `123456`.
-2. Your scope is `x_<prefix>_hcr_<your initials, lower case>`, such as
-   `x_123456_hcr_ga`.
+   Its **Value** is your vendor prefix, such as `snc`.
+2. Your scope is `x_`, then your vendor prefix, then `_hcr_`, your
+   initials and two digits, all lower case:
+   `x_<prefix>_hcr_<initials><two digits>`, such as `x_snc_hcr_ga42`. The
+   digits keep two people with the same initials apart. Don't leave out
+   the `x_`.
 
-✅ Your scope is all lower case, with 18 characters or fewer.
-
-Note your scope.
+Type your vendor prefix and your initials. The guide adds the two digits.
 
 <div data-value="scope"></div>
+
+✅ Your scope starts with `x_`, is all lower case, and has 18 characters
+or fewer.
+
+Note your scope.
 
 ### 12. Create the app
 
@@ -2002,7 +2066,9 @@ Note your scope.
 `now-sdk init` makes your app's starting files: its project settings, its
 build setup and a `src` folder for the code. Everything Claude builds later
 goes on top of them. While it works, it reaches your instance through
-`lab-pdi`, so the instance must be awake.
+`lab-pdi` to check your scope's vendor prefix, so the instance must be
+awake. It makes nothing on the instance: your app first reaches it when you
+install it in Module 6.
 
 </details>
 
@@ -2035,12 +2101,25 @@ now-sdk init --appName "HR Case Router" --packageName hr-case-router --scopeName
 ✅ It ends with `Application created successfully.`, with no warning that
 your scope doesn't start with your instance's vendor prefix.
 
+Your scope isn't on your instance yet, so `sys_scope` doesn't list it. It
+gets there when you install the app in Module 6. Until then, it's the
+`scope` line in `app/now.config.json`.
+
+⌨️ **Terminal:** to see it:
+
+```
+grep scope ~/projects/hr-case-router/app/now.config.json
+```
+
 <details><summary>🛟 It warns that your scope doesn't start with the vendor prefix</summary>
 
 It says
 `WARN: The scope name '…' does not start with your instance's vendor prefix 'x_…_'`.
 Your scope's prefix isn't your instance's, so the app may not install. The
 app was still made, so remove it and start again.
+
+Only remove it before step 13. From step 13 on, the `app` folder also holds
+your repo and its guard. Past step 13? Tell your instructor instead.
 
 1. ⌨️ **Terminal:** remove the app's folder:
 
@@ -2051,8 +2130,8 @@ app was still made, so remove it and start again.
 2. 🌐 Do step 11 again: look up `glide.appcreator.company.code` on your
    instance. Or use the vendor prefix your instructor sent you. The
    warning shows it too, between `x_` and the last `_`.
-3. In step 11, put your new scope in its box, such as `x_123456_hcr_ga`.
-   The commands above then show it.
+3. In step 11, put the vendor prefix in its box, such as `snc`. Your
+   scope under it changes, and the commands above show it.
 4. ⌨️ Run the three lines above again.
 
 ✅ It ends with `Application created successfully.`, with no warning.
@@ -2113,18 +2192,23 @@ cd ~/projects/hr-case-router/app && claude
 🤖 **Claude:** paste this, type `go` after it, and press **Enter**:
 
 ```
-Set up this folder as my app's repo. Make sure ~/projects/prove-it-kit is
+Set up ~/projects/hr-case-router/app as my app's repo. First, run git
+rev-parse --show-toplevel in it: if it prints any folder other than
+~/projects/hr-case-router/app, the folder is inside another repo, so stop,
+change nothing and tell me. Make sure ~/projects/prove-it-kit is
 gapietro/prove-it-kit at tag v0.2.2: clone it if it's missing, otherwise
 fetch tags and switch to the tag. Run git init -b main. For this repo only,
 set user.email to my GitHub noreply address, id+login@users.noreply.github.com,
-with my id and login from gh api user. Replace .gitignore with the kit's
+with my id and login from gh api user; if gh api user fails, stop and say
+so. Replace .gitignore with the kit's
 templates/gitignore.allowlist. Copy the kit's hooks/pre-commit-guard.sh to
 .git/hooks/pre-commit and make it executable. Delete src/fluent/example.now.ts
 and src/server/script.ts and any import of them: they're the template's
 examples, never installed, so don't ask. Make README.md the single line
 "# HR Case Router". Then run npm install and now-sdk build,
 and stop if the build fails. Commit nothing. Last, run git config
-user.email and git -C ~/projects/prove-it-kit describe --tags.
+user.email, git -C ~/projects/prove-it-kit describe --tags, git rev-parse
+--show-toplevel and git remote -v.
 ```
 
 <details data-detail="extra"><summary>ℹ️ What this prompt does</summary>
@@ -2148,6 +2232,24 @@ allowing any reads outside the working directories**.
 - The `now-sdk build` output ends with `Build completed successfully`.
 - The email ends in `@users.noreply.github.com`.
 - `describe` prints `v0.2.2`.
+- `rev-parse` prints a folder that ends in `hr-case-router/app`.
+- `git remote -v` prints nothing.
+
+<details><summary>🛟 The folder is inside another repo</summary>
+
+Your app's folder is inside another repo, most often this guide's. Every
+commit from here on would go into that repo, not your app's own.
+
+⛔ **Stop here,** and send your instructor this message, with the folder
+`rev-parse` printed in place of `<the folder>`:
+
+```
+Lab: pre-work step 13: my app folder is inside another git repo, <the folder>.
+```
+
+Meanwhile, you can read ahead.
+
+</details>
 
 `v0.2.2` is a tag, a name fixed to one commit. Everyone in the room uses the
 kit at that tag.
@@ -2165,6 +2267,8 @@ Claude ran is marked Bash, not PowerShell.
 
 If one says PowerShell, stop here, because the lab's safety rules don't
 cover it. Tell your instructor and use Claude Code in Git Bash from here on.
+In Git Bash, start Claude with `cd ~/projects/hr-case-router/app && claude`
+and paste this step's prompt again: it checks the folder first.
 <button data-set="surface:terminal">Use the terminal steps</button>
 
 </div>
@@ -2315,7 +2419,7 @@ through pull requests.
 ```
 echo "# HR Case Router" > README.md
 git add README.md
-git commit -m "chore: initial scaffold"
+case "$(git config user.email)" in *@users.noreply.github.com) git commit -m "chore: initial scaffold" ;; *) echo "STOP: nothing committed. This repo's commit email isn't your GitHub noreply address, so a commit would carry your own email. Use this step's STOP fix, then run these lines again." ;; esac
 ```
 
 <details data-detail="extra" data-topic="git"><summary>ℹ️ What each line does</summary>
@@ -2326,16 +2430,51 @@ git commit -m "chore: initial scaffold"
 2. `git add README.md`: Stages the clean `README.md` again, so the commit
    takes this version, not the one with the token. `.gitignore` is still
    staged from the try that was blocked.
-3. `git commit -m "chore: initial scaffold"`: Saves the two files as your
-   repo's first commit, on `main`. The guard checks it again, and this time
-   finds nothing to stop.
+3. `case "$(git config user.email)" in … git commit -m "chore: initial scaffold" … STOP …`:
+   Checks that this repo commits with your GitHub noreply address. If it
+   doesn't, it commits nothing and prints STOP. Otherwise it saves the two
+   files as your repo's first commit, on `main`. The guard checks it again,
+   and this time finds nothing to stop.
 
 </details>
 
 ✅ Git prints `[main (root-commit) …] chore: initial scaffold`.
 
-If you've done this step before, `git log --oneline` shows that one commit
-instead. Go on.
+If you've done this step before, `git log --oneline` shows that one commit,
+and nothing else, instead. Go on. If it shows more, such as
+`Sync participant guide …`, your app is inside another repo: open step 13's
+🛟 box about another repo.
+
+<details><summary>🛟 It says STOP: nothing committed</summary>
+
+Step 13 didn't set your GitHub noreply address for this repo. Without it,
+your commits carry the email set elsewhere on your computer, such as your
+work address.
+
+⌨️ **Terminal**, in `app`: set it, then check it:
+
+```
+git config user.email "$(gh api user -q .id)+$(gh api user -q .login)@users.noreply.github.com"
+git config user.email
+```
+
+<details data-detail="extra" data-topic="git"><summary>ℹ️ What each line does</summary>
+
+1. `git config user.email "$(gh api user -q .id)+…@users.noreply.github.com"`:
+   Asks GitHub for your account's id and login, and sets this repo's commit
+   email to the noreply address made from them. It changes this repo only.
+2. `git config user.email`: Prints the address this repo now commits with,
+   so you can check it.
+
+</details>
+
+✅ It prints an address ending in `@users.noreply.github.com`. Then run
+this step's lines again.
+
+If it prints `+@users.noreply.github.com`, `gh` isn't signed in. Run
+`gh auth status`, then step 4 if it says you're not logged in.
+
+</details>
 
 ## Part 5 — Your repo's rules, and GitHub
 
@@ -2488,7 +2627,8 @@ which shows what it would do and does nothing:
 
 ```
 cd ~/projects/hr-case-router/app
-mkdir -p .prove-it && echo 'dev123456' > .prove-it/patterns
+p='dev123456'
+if [ "$p" = "dev""123456" ]; then echo "STOP: nothing written. dev""123456 is the guide's example, not your instance. Paste your instance address under Setup > Your values, then copy these lines again."; else mkdir -p .prove-it && echo "$p" > .prove-it/patterns; fi
 git add -n .
 grep -n -i 'service-now' CLAUDE.md
 ```
@@ -2497,15 +2637,17 @@ grep -n -i 'service-now' CLAUDE.md
 
 1. `cd ~/projects/hr-case-router/app`: Goes into your app's folder, so the
    lines below work on your app's repo.
-2. `mkdir -p .prove-it && echo … > .prove-it/patterns`: Makes a `.prove-it`
-   folder and writes your instance's name into its `patterns` file. The
-   guard then blocks any commit that adds a line naming your instance. The
-   allow list doesn't name `.prove-it`, so that file itself is never
-   committed.
-3. `git add -n .`: Lists every file git would stage from this folder,
+2. `p='…'`: Keeps your instance's name as `p`, for the next line.
+3. `if [ "$p" = … ]; then echo "STOP: …"; else mkdir -p .prove-it && echo "$p" > .prove-it/patterns; fi`:
+   If `p` is still the guide's example name, it writes nothing and prints
+   STOP. Otherwise it makes a `.prove-it` folder and writes your instance's
+   name into its `patterns` file. The guard then blocks any commit that adds
+   a line naming your instance. The allow list doesn't name `.prove-it`, so
+   that file itself is never committed.
+4. `git add -n .`: Lists every file git would stage from this folder,
    without staging any. It shows exactly which files the allow list lets
    in.
-4. `grep -n -i 'service-now' CLAUDE.md`: Looks for `service-now` in
+5. `grep -n -i 'service-now' CLAUDE.md`: Looks for `service-now` in
    `CLAUDE.md` in any mix of upper and lower case, and prints each line that
    has it with its line number. If it prints nothing, `CLAUDE.md` holds no
    instance address.
@@ -2526,6 +2668,16 @@ grep -n -i 'service-now' CLAUDE.md
 - files under `src/`
 
 ✅ `grep` prints nothing.
+
+✅ No line says STOP.
+
+<details><summary>🛟 It says STOP</summary>
+
+The guide doesn't have your instance yet, so the guard would watch for the
+wrong name. Paste your address under **Your values**, in **Setup**. Then
+copy the lines above again, and run them.
+
+</details>
 
 <details><summary>🛟 Any other name is listed</summary>
 
@@ -2566,9 +2718,48 @@ there. From now on, every change reaches `main` through a pull request.
 
 ```
 Run git add . and commit on main as "chore: SDK project and CLAUDE.md".
+It's the repo's second setup commit, made straight to main on purpose:
+don't make a branch. Then run git log --oneline.
 ```
 
 ✅ Git prints `[main …] chore: SDK project and CLAUDE.md`.
+
+✅ `git log --oneline` lists two commits, `chore: SDK project and
+CLAUDE.md` and `chore: initial scaffold`, and nothing else.
+
+<details><summary>🛟 It says "nothing to commit", or Claude made a branch</summary>
+
+⌨️ **Terminal**, in your window:
+
+```
+cd ~/projects/hr-case-router/app
+git remote -v
+git branch
+```
+
+<details data-detail="extra" data-topic="git"><summary>ℹ️ What each line does</summary>
+
+1. `cd ~/projects/hr-case-router/app`: Goes into your app's folder.
+2. `git remote -v`: Lists the places this repo pushes to. Before step 18's
+   `gh repo create`, your app's repo has none, so it prints nothing.
+3. `git branch`: Lists the repo's branches, with a `*` beside the one
+   you're on. Before step 18, there should only be `main`.
+
+</details>
+
+- If `git remote -v` prints a line, your app is inside another repo: open
+  step 13's 🛟 box about another repo.
+- If `git branch` lists a branch besides `main`, Claude committed there.
+  ⌨️ Move `main` onto it, with that branch's name in place of `<branch>`:
+
+  ```
+  git checkout main && git merge --ff-only <branch> && git branch -d <branch>
+  ```
+
+  Then `git log --oneline` shows your setup commits. They may have other
+  names than this step's: that's fine. Go on.
+
+</details>
 
 <div data-show="surface:terminal">
 
@@ -2693,12 +2884,12 @@ such as the office or a VPN, run this again there before the day.
 ⌨️ **Terminal:** paste the three lines together:
 
 ```
-for h in claude.ai api.anthropic.com platform.claude.com github.com api.github.com registry.npmjs.org dev123456.service-now.com
+for h in claude.ai api.anthropic.com platform.claude.com sso.claude.com github.com api.github.com registry.npmjs.org dev123456.service-now.com
 do curl -s -o /dev/null -m 15 "https://$h" && echo "ok $h" || echo "BLOCKED $h"
 done
 ```
 
-✅ It prints seven lines, and each starts with `ok`.
+✅ It prints eight lines, and each starts with `ok`.
 
 <details><summary>🛟 A line says BLOCKED</summary>
 

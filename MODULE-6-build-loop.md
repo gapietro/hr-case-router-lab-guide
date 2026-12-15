@@ -737,7 +737,7 @@ Panel is activated, no AI agent on the instance gets an answer.
 An admin does these by hand, so nothing goes live or gets a role without
 someone seeing it. `<SCOPE>` is your app's scope, its own name prefix on the
 instance. It's the `scope` line in `app/now.config.json`, such as
-`x_123456_hcr_ga`.
+`x_snc_hcr_ga42`.
 
 1. 🌐 **Browser**, as admin, the on switch:
    - Open `sys_properties.list`.

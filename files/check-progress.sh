@@ -39,6 +39,18 @@ check "app/ has the kit's allow list (.gitignore)" "Pre-work step 13" \
 check "app/ has the guard (the pre-commit hook)" "Pre-work step 14" test -f "$A/.git/hooks/pre-commit"
 check "app/'s main holds CLAUDE.md" "Pre-work steps 16 and 18" on_main CLAUDE.md
 
+NOREPLY='@users\.noreply\.github\.com$'
+email=$(git -C "$A" config user.email 2>/dev/null)
+if printf '%s\n' "$email" | grep -q "$NOREPLY"; then ok "app/ commits with your GitHub noreply address"
+else bad "app/ commits with ${email:-no address set}, not your GitHub noreply address" \
+  "in app/, run: git config user.email \"\$(gh api user -q .id)+\$(gh api user -q .login)@users.noreply.github.com\""; fi
+# Commits made on this computer: their committer is this repo's address. GitHub's own merge commits
+# (committer noreply@github.com) are left out: their address is GitHub's, not this computer's.
+others=$(git -C "$A" log --all --format='%ce' 2>/dev/null | grep -v -e "$NOREPLY" -e '^noreply@github\.com$' | sort -u | tr '\n' ' ')
+if [ -z "$others" ]; then ok "Every commit in app/ carries your noreply address"
+else bad "Some commits in app/ carry another address: $others" \
+  "set the noreply address (the check above), then tell your instructor. Don't rewrite those commits yourself"; fi
+
 remote=$(git -C "$A" remote get-url origin 2>/dev/null)
 if [ -n "$remote" ]; then
   ok "app/ has a GitHub remote, origin"
@@ -47,6 +59,8 @@ if [ -n "$remote" ]; then
     ok "GitHub has your main"
     mine=$(git -C "$A" rev-parse -q --verify main 2>/dev/null)
     if [ "$mine" = "$theirs" ]; then ok "Your main matches GitHub's"
+    elif git -C "$A" merge-base --is-ancestor "$theirs" main 2>/dev/null; then
+      bad "Your main has commits GitHub doesn't have yet" "in app/, run: git switch main && git push"
     else bad "Your main doesn't match GitHub's" "in app/, run: git switch main && git pull"; fi
   else
     bad "GitHub has no main for your repo" "in app/, run: git push -u origin main"

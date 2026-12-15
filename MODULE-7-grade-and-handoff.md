@@ -299,7 +299,7 @@ Today's preview is likely to show:
     register. The register is a watch list that blocks no gate.
 - **Pass:** `ready.ai-bounded`, citing `<SCOPE>.runs_per_hour`,
   `<SCOPE>.runs_per_day` and `<SCOPE>.enabled`. `<SCOPE>` is your app's
-  scope, the prefix its names start with, such as `x_123456_hcr_ga`.
+  scope, the prefix its names start with, such as `x_snc_hcr_ga42`.
 
 <details><summary>ℹ️ What design.terms-tested and (9) mean</summary>
 
